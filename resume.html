@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Resume of MIRALIEV SHAKHZOD, product designer and frontend developer in South Korea. 미랄리에브 샤흐저드 이력서.">
+<title>MIRALIEV SHAKHZOD (미랄리에브 샤흐저드) 이력서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400&display=swap">
+<style>
+/* A white A4 sheet with the portfolio's wordmark, fonts and violet dimension line.
+   Every size is in rem and a sheet is 60rem wide: print only changes the root size,
+   so the paper version has the same proportions as the screen version. */
+:root {
+  color-scheme: light;
+  --paper: #fff; --desk: #e9e7f0; --ink: #17151f; --mute: #5d5a69; --line: #dcd9e4; --violet: #9d7bff; --violet-ink: #6239d6;
+  --display: "Bricolage Grotesque", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "IBM Plex Sans KR", "IBM Plex Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, dl, dd, dt { margin: 0; padding: 0; font-weight: inherit; }
+ul { list-style: none; }
+a { color: var(--violet-ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--violet-ink); outline-offset: 3px; }
+.page[data-lang="ko"] .en, .page[data-lang="en"] .ko { display: none; }
+
+/* toolbar (screen only) */
+.bar { max-width: 60rem; margin-inline: auto; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+.brand i { font-style: normal; color: var(--violet); }
+a.brand:hover { text-decoration: none; }
+.bar-l, .bar-r { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+.back { color: var(--mute); font-size: 14px; }
+.lang { display: inline-flex; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button { font: 500 12px var(--mono); letter-spacing: .08em; color: var(--mute); background: none; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tool { font: 600 14px var(--body); padding: 9px 16px; border-radius: 999px; border: 1px solid #c9c5d6; background: none; color: var(--ink); cursor: pointer; }
+.tool.fill { background: var(--violet); border-color: var(--violet); color: #14092e; }
+.tool:hover { text-decoration: none; border-color: var(--ink); }
+
+/* sheet */
+.sheet { width: 60rem; max-width: 100%; min-height: 84.8rem; margin: 0 auto 1.5rem; padding: 3.3rem 4.2rem 2.8rem; background: var(--paper); }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 8.6rem; gap: 2rem; align-items: end; }
+.top .brand { font-size: 1.35rem; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 2.9rem; line-height: 1.12; letter-spacing: -.03em; margin-top: .9rem; }
+.reading { font-size: 1.25rem; font-weight: 500; color: var(--mute); margin-top: .1rem; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1.6rem; margin-top: 1.2rem; font-size: .92rem; }
+.contact div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); }
+.contact dt { color: var(--mute); }
+.contact dd { overflow-wrap: anywhere; }
+.top img { display: block; width: 8.6rem; height: 10.6rem; object-fit: cover; object-position: 50% 30%; border-radius: .5rem; }
+.ruler { display: flex; align-items: center; gap: .8rem; margin-top: 1.6rem; color: var(--violet-ink); font-weight: 600; font-size: 1.02rem; }
+.ruler::before, .ruler::after { content: ""; height: .7rem; border-left: 1px solid var(--violet); }
+.ruler b { flex: 1; height: 1px; background: var(--violet); }
+.run { display: flex; justify-content: space-between; align-items: baseline; color: var(--mute); font-size: .86rem; padding-bottom: .6rem; }
+.run .brand { font-size: 1.1rem; }
+
+.sec { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 0 1.6rem; padding-top: 1.15rem; }
+.sec + .sec { margin-top: 1.15rem; border-top: 1px solid var(--line); }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.16rem; line-height: 1.3; letter-spacing: -.01em; }
+.sec p, .sec dd, .pts li { text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.item + .item { margin-top: .8rem; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: .1rem 1.2rem; }
+h3 { font-weight: 700; font-size: 1.06rem; line-height: 1.4; }
+.when, .url { font-family: var(--mono); font-size: .84rem; white-space: nowrap; }
+.when { color: var(--mute); }
+.sub { color: var(--mute); font-size: .92rem; }
+.pts { margin-top: .25rem; font-size: .96rem; line-height: 1.5; }
+.pts li { padding-left: .95rem; }
+.pts li::before { content: ""; display: inline-block; vertical-align: .18em; margin: 0 .63rem 0 -.95rem; width: .32rem; height: .32rem; border-radius: 50%; background: var(--violet); }
+.pts li + li { margin-top: .12rem; }
+.pts b { font-weight: 600; }
+.proj .item + .item { margin-top: .85rem; }
+.en .proj .item + .item { margin-top: 1.1rem; }
+.proj p { font-size: .96rem; line-height: 1.5; }
+.proj h3 { font-family: var(--display); font-size: 1.14rem; letter-spacing: -.01em; }
+.pairs { display: grid; gap: .28rem; font-size: .96rem; }
+.pairs div { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr); gap: 0 1rem; }
+.pairs dt { font-weight: 600; }
+.langs { display: flex; flex-wrap: wrap; gap: .2rem 1.9rem; font-size: .96rem; }
+.langs b { font-weight: 600; margin-right: .1rem; }
+.item, .pairs div, .top, .row { break-inside: avoid; }
+h2, h3, .row { break-after: avoid; }
+
+@media screen and (max-width: 1000px) { .bar { padding-inline: 20px; } }
+@media screen and (max-width: 920px) { .contact { grid-template-columns: 1fr; } }
+@media screen and (max-width: 760px) {
+  h2 br { display: none; }
+  .sheet { min-height: 0; margin-bottom: 0; padding: 28px 20px; }
+  .sheet + .sheet { padding-top: 0; }
+  .run { display: none; }
+  .sheet + .sheet .sec:first-of-type { border-top: 1px solid var(--line); }
+  .top { display: block; position: relative; }
+  .top img { position: absolute; top: 0; right: 0; width: 92px; height: 116px; }
+  .top .brand, h1, .reading { padding-right: 108px; }
+  h1 { font-size: 1.9rem; }
+  .reading { font-size: 1.05rem; }
+  .contact { margin-top: 22px; }
+  .ruler { font-size: .9rem; gap: .5rem; }
+  .sec { grid-template-columns: 1fr; gap: .7rem; }
+  .row { flex-wrap: wrap; }
+  .pairs { gap: .7rem; }
+  .pairs div { grid-template-columns: 1fr; }
+  .bar-r { width: 100%; justify-content: space-between; }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  html { font-size: 13.4px; }
+  html:lang(en) { font-size: 13px; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar { display: none; }
+  .sheet { width: 210mm; max-width: none; height: 296.5mm; min-height: 0; margin: 0; break-after: page; }
+  .page[data-lang="ko"] .ko .sheet:last-child, .page[data-lang="en"] .en .sheet:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="page" data-lang="ko">
+
+<header class="bar">
+  <div class="bar-l">
+    <a class="brand" href="index.html" aria-label="SHAKH.">SHAKH<i>.</i></a>
+    <a class="back" href="index.html"><span class="ko">포트폴리오로 돌아가기</span><span class="en">Back to portfolio</span></a>
+  </div>
+  <div class="bar-r">
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ko" aria-pressed="true">KO</button><button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </span>
+    <button class="tool" type="button" id="print"><span class="ko">인쇄</span><span class="en">Print</span></button>
+    <a class="tool fill ko" href="resume/Resume_Shakhzod_KO.pdf" download>PDF 다운로드</a>
+    <a class="tool fill en" href="resume/Resume_Shakhzod_EN.pdf" download>Download PDF</a>
+  </div>
+</header>
+
+<!-- ===== 한국어 ===== -->
+<main class="ko" lang="ko">
+<div class="sheet">
+  <div class="top">
+    <div>
+      <div class="brand">SHAKH<i>.</i></div>
+      <h1>MIRALIEV SHAKHZOD</h1>
+      <p class="reading">미랄리에브 샤흐저드 (이로운)</p>
+      <dl class="contact">
+        <div><dt>전화</dt><dd><a href="tel:+821022310299">+82 10-2231-0299</a></dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:shakhzodmiraliev@gmail.com">shakhzodmiraliev@gmail.com</a></dd></div>
+        <div><dt>생년월일</dt><dd>2000.08.23</dd></div>
+        <div><dt>거주지</dt><dd>경기도 수원시</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Shakhzodmir">github.com/Shakhzodmir</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://www.behance.net/gallery/246919799/Portfolio">behance.net/gallery/246919799</a></dd></div>
+      </dl>
+    </div>
+    <img src="resume/portrait.jpg" alt="MIRALIEV SHAKHZOD 사진" width="245" height="326">
+  </div>
+  <div class="ruler"><span>프로덕트 디자이너</span><b></b><span>×</span><b></b><span>프론트엔드 개발</span></div>
+
+  <section class="sec">
+    <h2>자기소개</h2>
+    <p class="about">화면을 디자인하고 직접 코드로 구현하는 프로덕트 디자이너입니다. 디자인 의도가 개발 과정에서 빠지지 않도록 두 일을 함께 합니다. 색과 타이포그래피는 디자인 토큰으로, 반복되는 요소는 컴포넌트로 정리하고, 이를 그대로 프론트엔드 구현에 사용합니다. 타슈켄트 한국교육원에서 3년간 한국어를 배운 뒤 2019년 장학생으로 한국에 왔고, 인하대학교 대학원에서 디자인융합 석사 학위를 받았습니다. 직접 기획하고 개발한 한국어 학습 서비스 Korean with Madie는 2,500명 이상이 사용합니다. 현재는 <span class="nw">AI G-Payments</span> 개발팀에서 QR 주문·결제, 매장 관리, 정산 서비스의 UI 디자인과 프론트엔드 개발을 맡고 있습니다.</p>
+  </section>
+
+  <section class="sec">
+    <h2>경력</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>㈜에이아이지페이먼츠 (AI G-Payments)</h3><span class="when">2026.04 – 현재</span></div>
+        <p class="sub">개발팀 대리. 운영 중인 제품 3종의 UI 디자인과 프론트엔드 구현 (백엔드는 팀과 공동 개발)</p>
+        <ul class="pts">
+          <li><b>지페</b>: QR 주문·결제 서비스. 여러 카드로 나눠 내는 다중결제, 포장 주문, 주변 할인 매장, AI 주문 화면</li>
+          <li><b>지페스토어 · 쇼핑몰</b>: 메뉴·사진·테이블 QR·주문·품절 관리 화면, 상품 카드, 타임딜, 반응형 배너</li>
+          <li><b>GPAY 정산</b>: 정산 금액과 입금 예정액을 상단에 나란히 배치한 대시보드 (데스크톱 1440px, 모바일 390px)</li>
+          <li><b>브랜드</b>: 리브랜딩, 명함, QR 스탠드, 포스터·배너, 인스타그램 커버, 3D 캐릭터, Pocket Café 광고 시리즈</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><h3>프리랜서 · 개인 프로젝트</h3><span class="when">2025 – 현재</span></div>
+        <ul class="pts">
+          <li>웹사이트와 랜딩 페이지 디자인 및 개발</li>
+          <li>로고와 브랜딩: KEYLIN Cosmetics, Raya Style Beauty</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><h3>산청한방가족호텔</h3><span class="when">2022.04 – 2022.05</span></div>
+        <p class="sub">프런트 데스크 실습</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>유탑 부티크 호텔 &amp; 레지던스 (광주)</h3><span class="when">2021.09 – 2021.12</span></div>
+        <p class="sub">FLORA 레스토랑 서비스 인턴. 여러 나라에서 온 고객 응대, 예약 데이터 입력</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>학력 · 교육</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>인하대학교 대학원 디자인융합학과, 석사</h3><span class="when">2024.03 – 2026.02</span></div>
+        <p class="sub">학위논문: <span lang="en">A Study on the Design of an Integrated Multimodal Public Information Interface for Smart Urban Transit System</span> (2026.02)</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>하비씨다(Habsida) 온라인 스쿨</h3><span class="when">2025</span></div>
+        <p class="sub">6개월 실무 UI/UX 디자인 과정 수료</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>경남대학교 관광학부 항공서비스전공, 학사</h3><span class="when">2019.03 – 2023.02</span></div>
+        <p class="sub">장학생으로 입학</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>타슈켄트 한국교육원</h3><span class="when">2019년 이전</span></div>
+        <p class="sub">한국어 과정 3년</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>언어</h2>
+    <ul class="langs"><li><b>한국어</b> TOPIK 4급</li><li><b>영어</b> 비즈니스 회화</li><li><b>러시아어</b> 모국어</li><li><b>우즈베크어</b> 모국어</li></ul>
+  </section>
+</div>
+
+<div class="sheet">
+  <div class="run"><span class="brand">SHAKH<i>.</i></span><span>MIRALIEV SHAKHZOD 이력서, 2쪽</span></div>
+  <section class="sec proj">
+    <h2>주요 <br>프로젝트</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>Korean with Madie</h3><span class="url"><a href="https://koreanmadie.study/">koreanmadie.study</a></span></div>
+        <p class="sub">기획, 브랜딩, UI/UX, 개발 | HTML, CSS, JavaScript, Firebase, PWA | 웹, <a href="https://play.google.com/store/apps/details?id=study.koreanmadie.app">Google Play</a></p>
+        <p>한국어 학습 플랫폼. 8개 모듈, 99개 레슨, 미니게임 20여 개, 듣기 음원이 포함된 TOPIK 공식 기출문제 21회분, AI 튜터 Komdori, 사전과 번역기. 러시아어·우즈베크어·카자흐어·영어 해설 제공. <span class="nw">사용자 2,500명 이상.</span></p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>AION Smart Bus Stop</h3><span class="url"><a href="https://shakhzodmir.github.io/smartcity/">shakhzodmir.github.io/smartcity</a></span></div>
+        <p class="sub">석사 논문 프로젝트 (2026) | UX 리서치, UI, 브랜드, 프로토타입 개발 | Figma, HTML, CSS, JavaScript</p>
+        <p>정류장 세로 화면 하나에 교통, 날씨, 뉴스, 문화 정보를 통합. 한국어·영어 공개 데모에서 제스처 조작, 음성 길찾기, 실시간 날씨 체험 가능(교통·뉴스는 예시 데이터). 인하대학교 전시에서 시연.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>GLOW</h3><span class="url"><a href="https://shakhzodmir.github.io/game/">shakhzodmir.github.io/game</a></span></div>
+        <p class="sub">게임 디자인, UI, 브랜딩, 개발 | Defold, Lua</p>
+        <p>조각을 맞출 때마다 음이 울리는 3매치 퍼즐 게임. 22개 구역, 440개 레벨, 마스코트 Bit, UI 테마 2종, 상점과 주크박스. 한국어·영어·러시아어 웹 빌드 공개, 계속 개발 중.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Odim</h3><span class="url"><a href="https://posetrack.pages.dev">posetrack.pages.dev</a></span></div>
+        <p class="sub">개발, UI/UX, 디자인 시스템 | React, TanStack Start, Tailwind, Supabase, MediaPipe</p>
+        <p>재활 운동 앱(웹, 안드로이드). 휴대폰 카메라로 반복 횟수를 세고 잘못된 동작을 감지. 의사는 각도를 확인해 운동 프로그램을 조정. 전체 영상은 휴대폰에만 저장.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Gapimiz</h3><span class="url"><a href="https://shakhzodmir.github.io/g/">shakhzodmir.github.io/g</a></span></div>
+        <p class="sub">UI/UX, 개발 | React 19, TypeScript, Vite, Dexie, Playwright</p>
+        <p>말하기가 어려운 사람이 그림 카드로 대화하는 AAC 앱. 우즈베크어·러시아어 음성 지원, 설치 후 오프라인 사용 가능.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Figma 디자인 7종, 클릭형 데모</h3><span class="url"><a href="https://shakhzodmir.github.io/PROJECT/">shakhzodmir.github.io/PROJECT</a></span></div>
+        <p class="sub">UI/UX 디자인 | Figma, 웹 데모 (예시 데이터)</p>
+        <p>모바일 앱 Daladan(농산물 직거래), Kitchen(음식 주문), CEFR Center(어학 시험), Huquq Maktabi(법률 교육)와 웹사이트 Amal IT, Let's Travel, O‘quv Markazi. 총 138개 화면.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>KEYLIN Cosmetics, Raya Style Beauty</h3><span class="url"><a href="https://shakhzodmir.github.io/keylin/">shakhzodmir.github.io/keylin</a></span></div>
+        <p class="sub">브랜드 아이덴티티, 초대장 웹사이트 디자인·개발</p>
+        <p>타슈켄트 화장품 매장 KEYLIN의 열쇠 심벌, 손글씨 워드마크, 명함, 패키지, 간판과 오픈 초대장 사이트(우즈베크어·러시아어). 우즈베키스탄 뷰티 살롱 Raya Style의 로고, 인테리어, 간판.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>기술</h2>
+    <dl class="pairs">
+      <div><dt>디자인</dt><dd>Figma, Illustrator, Photoshop, After Effects, Blender, CorelDRAW</dd></div>
+      <div><dt>프론트엔드</dt><dd>TypeScript, React, Next.js, Tailwind, HTML, CSS, JavaScript</dd></div>
+      <div><dt>게임 · 기타</dt><dd>Lua, Defold, Python</dd></div>
+      <div><dt>인프라 · 배포</dt><dd>Firebase, Supabase, Cloudflare, GitHub Actions, Google Play</dd></div>
+      <div><dt>AI</dt><dd>Claude Code, ChatGPT, Figma Make, 이미지·영상 생성 (Kling, Higgsfield, ElevenLabs)</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h2>성격 및 강점</h2>
+    <dl class="pairs">
+      <div><dt>배려</dt><dd>친구들에게 늘 남을 먼저 생각하고 돕는다는 말을 듣습니다. 한국 이름 ‘이로운’도 그 말에서 나왔습니다.</dd></div>
+      <div><dt>완성도</dt><dd>AION 논문에서 일반·간편 모드, 주간·야간 화면, 4개 인터페이스 언어까지 설계했습니다.</dd></div>
+      <div><dt>빠른 학습</dt><dd>학부 전공은 항공서비스였지만, 지금은 React와 TypeScript로 앱을, Defold와 Lua로 게임을 만듭니다.</dd></div>
+    </dl>
+  </section>
+</div>
+</main>
+
+<!-- ===== English ===== -->
+<main class="en" lang="en">
+<div class="sheet">
+  <div class="top">
+    <div>
+      <div class="brand">SHAKH<i>.</i></div>
+      <h1>MIRALIEV SHAKHZOD</h1>
+      <dl class="contact">
+        <div><dt>Phone</dt><dd><a href="tel:+821022310299">+82 10-2231-0299</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:shakhzodmiraliev@gmail.com">shakhzodmiraliev@gmail.com</a></dd></div>
+        <div><dt>Born</dt><dd>23 August 2000</dd></div>
+        <div><dt>Based in</dt><dd>Suwon, Gyeonggi-do</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Shakhzodmir">github.com/Shakhzodmir</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://www.behance.net/gallery/246919799/Portfolio">behance.net/gallery/246919799</a></dd></div>
+      </dl>
+    </div>
+    <img src="resume/portrait.jpg" alt="Portrait of MIRALIEV SHAKHZOD" width="245" height="326">
+  </div>
+  <div class="ruler"><span>Product Designer</span><b></b><span>×</span><b></b><span>Frontend Developer</span></div>
+
+  <section class="sec">
+    <h2>About me</h2>
+    <p class="about">I am a product designer who also writes the code for the screens I design, so nothing gets lost between design and development. I define colour and type as tokens and repeated parts as components, and build the frontend from them. I studied Korean for three years in Tashkent, came to Korea as a scholarship student in 2019, and completed an MFA in Design Convergence at Inha University. Korean with Madie, a learning service I planned, designed and built, has more than 2,500 users. At <span class="nw">AI G-Payments</span> I now design the UI and build the frontend for QR ordering and payment, store management and settlement.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Experience</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>AI G-Payments</h3><span class="when">2026.04 – present</span></div>
+        <p class="sub">Assistant Manager, Dev Team. UI design and frontend of three live products (backend with the team)</p>
+        <ul class="pts">
+          <li><b>지페 (QR ordering and payment)</b>: split payment across cards, takeaway, nearby deals, AI ordering</li>
+          <li><b>지페스토어 and online store</b>: menus, photos, table QR, orders and sold-out items for store owners; product cards, time deals and responsive banners for shoppers</li>
+          <li><b>GPAY settlement</b>: dashboard with settled amount and expected deposit side by side at the top; 1440 px desktop and 390 px mobile</li>
+          <li><b>Brand</b>: rebranding, business cards, QR stands, posters, banners, Instagram covers, 3D characters, Pocket Café ad series</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Freelance and own projects</h3><span class="when">2025 – present</span></div>
+        <ul class="pts">
+          <li>Design and development of websites and landing pages</li>
+          <li>Logos and branding: KEYLIN Cosmetics, Raya Style Beauty</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Sancheong Hanbang Family Hotel</h3><span class="when">2022.04 – 2022.05</span></div>
+        <p class="sub">Front desk internship</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>UTOP Boutique Hotel &amp; Residence, Gwangju</h3><span class="when">2021.09 – 2021.12</span></div>
+        <p class="sub">Service intern, FLORA Restaurant. Served guests from several countries and entered reservation data</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Education</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>Inha University, MFA, Design Convergence</h3><span class="when">2024.03 – 2026.02</span></div>
+        <p class="sub">Thesis: A Study on the Design of an Integrated Multimodal Public Information Interface for Smart Urban Transit System (Feb 2026)</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Habsida online school</h3><span class="when">2025</span></div>
+        <p class="sub">Six-month practical UI/UX design course, completed</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Kyungnam University, BA, Tourism (aviation service major)</h3><span class="when">2019.03 – 2023.02</span></div>
+        <p class="sub">Admitted as a scholarship student</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Korean Education Center in Tashkent</h3><span class="when">before 2019</span></div>
+        <p class="sub">Three years of Korean</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Languages</h2>
+    <ul class="langs"><li><b>Korean</b> TOPIK 4</li><li><b>English</b> business conversation</li><li><b>Russian</b> native</li><li><b>Uzbek</b> native</li></ul>
+  </section>
+</div>
+
+<div class="sheet">
+  <div class="run"><span class="brand">SHAKH<i>.</i></span><span>MIRALIEV SHAKHZOD, resume, page 2</span></div>
+  <section class="sec proj">
+    <h2>Selected projects</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>Korean with Madie</h3><span class="url"><a href="https://koreanmadie.study/">koreanmadie.study</a></span></div>
+        <p class="sub">Concept, brand, UI/UX, development | HTML, CSS, JavaScript, Firebase, PWA | Web, <a href="https://play.google.com/store/apps/details?id=study.koreanmadie.app">Google Play</a></p>
+        <p>Korean learning platform: 8 modules, 99 lessons, 20+ mini-games, 21 official TOPIK past papers with audio, AI tutor, dictionary, translator. Explained in Russian, Uzbek, Kazakh and English. 2,500+ users.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>AION Smart Bus Stop</h3><span class="url"><a href="https://shakhzodmir.github.io/smartcity/">shakhzodmir.github.io/smartcity</a></span></div>
+        <p class="sub">Master's thesis, 2026 | UX research, UI, brand, prototype build | Figma, HTML, CSS, JavaScript</p>
+        <p>Transit, weather, news and culture on one vertical screen. Korean and English demo with gesture control, voice journey planner and live weather (transit and news are simulated). Shown at an Inha University exhibition.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>GLOW</h3><span class="url"><a href="https://shakhzodmir.github.io/game/">shakhzodmir.github.io/game</a></span></div>
+        <p class="sub">Game design, UI, branding, development | Defold, Lua</p>
+        <p>Match-3 game where every match plays a note: 440 levels, 22 districts, mascot Bit, two UI themes. Public web build in Korean, English and Russian, in active development.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Odim</h3><span class="url"><a href="https://posetrack.pages.dev">posetrack.pages.dev</a></span></div>
+        <p class="sub">Development, UI/UX, design system | React, TanStack Start, Tailwind, Supabase, MediaPipe</p>
+        <p>Rehabilitation exercise app (web, Android). The phone camera counts reps and catches mistakes; the doctor sees the angles and adjusts the programme. The full video stays on the phone.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Gapimiz</h3><span class="url"><a href="https://shakhzodmir.github.io/g/">shakhzodmir.github.io/g</a></span></div>
+        <p class="sub">UI/UX, development | React 19, TypeScript, Vite, Dexie, Playwright</p>
+        <p>AAC app for people with speech difficulties, who talk by tapping picture cards. Uzbek and Russian voice; works offline once installed.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Seven Figma designs as clickable demos</h3><span class="url"><a href="https://shakhzodmir.github.io/PROJECT/">shakhzodmir.github.io/PROJECT</a></span></div>
+        <p class="sub">UI/UX design | Figma, web demos with mock data</p>
+        <p>Mobile apps: Daladan (farm produce), Kitchen (food ordering), CEFR Center (language tests), Huquq Maktabi (legal education). Websites: Amal IT, Let's Travel, O‘quv Markazi. 138 screens.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>KEYLIN Cosmetics, Raya Style Beauty</h3><span class="url"><a href="https://shakhzodmir.github.io/keylin/">shakhzodmir.github.io/keylin</a></span></div>
+        <p class="sub">Brand identity, invitation website design and development</p>
+        <p>KEYLIN, cosmetics shop in Tashkent: key symbol, wordmark, cards, packaging, sign, opening invitation site (Uzbek, Russian). Raya Style, beauty salon in Uzbekistan: logo, interior, signage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Skills</h2>
+    <dl class="pairs">
+      <div><dt>Design</dt><dd>Figma, Illustrator, Photoshop, After Effects, Blender, CorelDRAW</dd></div>
+      <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Tailwind, HTML, CSS, JavaScript</dd></div>
+      <div><dt>Games, other</dt><dd>Lua, Defold, Python</dd></div>
+      <div><dt>Infrastructure</dt><dd>Firebase, Supabase, Cloudflare, GitHub Actions, Google Play</dd></div>
+      <div><dt>AI</dt><dd>Claude Code, ChatGPT, Figma Make, image and video (Kling, Higgsfield, ElevenLabs)</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h2>Strengths</h2>
+    <dl class="pairs">
+      <div><dt>Considerate</dt><dd>Friends say I always think of others first and help. My Korean name 이로운 comes from that.</dd></div>
+      <div><dt>Thorough</dt><dd>The AION thesis design covers standard and simplified modes, day and night, and four interface languages.</dd></div>
+      <div><dt>Fast learner</dt><dd>I majored in aviation service. Now I build apps in React and TypeScript and games in Defold and Lua.</dd></div>
+    </dl>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  var page = document.getElementById('page'), ko = document.getElementById('lang-ko'), en = document.getElementById('lang-en');
+  var titles = { ko: 'MIRALIEV SHAKHZOD (미랄리에브 샤흐저드) 이력서', en: 'MIRALIEV SHAKHZOD, Resume' };
+  function set(lang, save) {
+    page.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang; document.title = titles[lang];
+    document.querySelectorAll('a[href^="index.html"]').forEach(function (a) { a.setAttribute('href', 'index.html?lang=' + lang); });
+    ko.setAttribute('aria-pressed', String(lang === 'ko')); en.setAttribute('aria-pressed', String(lang === 'en'));
+    if (save) { try { localStorage.setItem('shakh-lang', lang); } catch (e) {} }
+  }
+  ko.addEventListener('click', function () { set('ko', true); });
+  en.addEventListener('click', function () { set('en', true); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  // ?lang=ko or ?lang=en wins over the saved choice.
+  var q = /[?&]lang=(ko|en)\b/.exec(location.search);
+  if (q) set(q[1], true);
+  else try { var s = localStorage.getItem('shakh-lang'); if (s === 'en' || s === 'ko') set(s, false); } catch (e) {}
+})();
+</script>
+</body>
+</html>

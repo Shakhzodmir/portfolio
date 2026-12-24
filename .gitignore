@@ -1,0 +1,9 @@
+# Working notes, not part of the site
+PLAN.md
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
