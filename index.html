@@ -36,6 +36,7 @@
   --odim-bg: #e6efff; --odim-fg: #12224a; --odim-ac: #1f56c4;
   --gap-bg: #e6f3f1; --gap-fg: #0f4a52; --gap-ac: #0f7480;
   --gp-bg: #0a2a6a; --gp-bg2: #2343a0; --gp-fg: #f1f5ff; --gp-ac: #b3d0ff;
+  --mall-bg: #fff0e4; --mall-fg: #1b2a5c; --mall-ac: #b04000;
   --key-bg: #f6e6e0; --key-fg: #5b3a36; --key-ac: #83601a;
   --display: "Bricolage Grotesque", Paperlogy, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -197,6 +198,20 @@ main:focus { outline: 0; }
 .gp .txt:first-of-type { max-width: 62%; }
 .gp h3 { font-size: clamp(40px, 7vw, 92px); letter-spacing: -.04em; }
 .gp .qr { position: absolute; width: clamp(170px, 27vw, 330px); right: -3%; top: -60px; rotate: 10deg; opacity: .5; }
+.gp .site { border: 0; border-radius: clamp(12px, 1.6vw, 20px); box-shadow: 0 30px 70px rgba(4,14,44,.45); }
+.screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 28px); }
+.screens li { min-width: 0; }
+.screens .phone { max-width: none; border: clamp(4px, .5vw, 7px) solid #0a0f1f; background: #0a0f1f; border-radius: clamp(24px, 3.2vw, 42px); box-shadow: 0 24px 50px rgba(4,14,44,.4); }
+.screens .phone img { border-radius: 13% / 6.2%; }
+.screens h4 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; margin-top: 18px; }
+.screens p { font-size: 14.5px; line-height: 1.55; margin-top: 6px; color: color-mix(in srgb, var(--fg) 82%, transparent); }
+.gp .note { color: var(--ac); margin-top: 20px; }
+.mall { --bg: var(--mall-bg); --fg: var(--mall-fg); --ac: var(--mall-ac); background: radial-gradient(90% 60% at 60% 100%, #ff9a52, transparent), linear-gradient(170deg, #fff6ee 20%, #ffd9bb); }
+.case.mall h3 { line-height: 1.05; margin-top: 16px; }
+.mall .desk { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr); gap: clamp(12px, 2.2vw, 28px); align-items: end; padding: 0; }
+.mall .desk .shot { width: auto; margin: 0; border-radius: clamp(10px, 1.6vw, 20px); }
+.mall .desk .phone { position: static; width: auto; }
+.mall .more { border: 0; border-radius: clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px) 0 0; margin-bottom: -4%; box-shadow: 0 30px 70px rgba(80,34,4,.28); }
 .aion { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .aion h3 { font-size: clamp(40px, 6vw, 82px); letter-spacing: -.04em; }
 .stop { margin: 0; display: flex; flex-direction: column; }
@@ -345,6 +360,11 @@ main:focus { outline: 0; }
   .kiosks { grid-template-columns: repeat(3, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .kiosks .screen { scroll-snap-align: start; }
   .stage .phone { flex-basis: 56%; }
+  .screens { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .screens h4 { font-size: 17px; margin-top: 14px; }
+  .screens p { font-size: 13.5px; }
+  .mall .desk { grid-template-columns: minmax(0, 1fr); }
+  .mall .desk .phone { width: 56%; margin: -34px auto 0; }
   .desk .shot { width: 100%; margin-bottom: 0; border-radius: 12px; }
   .desk .phone { position: static; width: 56%; margin: -34px auto -16%; border-width: 5px; }
   .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px; }
@@ -471,12 +491,31 @@ main:focus { outline: 0; }
     <h2><span class="ko">회사에서 만든 제품</span><span class="en">Products at work</span></h2>
     <p><span class="ko">㈜에이아이지페이먼츠 개발팀에서 운영 중인 세 제품의 UI를 디자인하고 프론트엔드를 구현했습니다. 백엔드는 팀과 함께 개발했습니다.</span><span class="en">On the <span class="nb">AI G-Payments</span> dev team I designed the UI and built the frontend for three live products. The backend was built with the team.</span></p>
   </div>
-  <article class="case gp">
+  <article class="case gp" id="gpay">
     <img class="qr" src="img/qr-art.svg" width="25" height="25" alt="">
     <div class="txt">
       <p class="tag mono"><span class="ko">2026.04 – 현재 · 개발팀 대리</span><span class="en">2026.04 – present · Assistant Manager, Dev Team</span></p>
       <h3>AI G-Payments</h3>
       <p class="lead"><span class="ko">지페는 QR 주문과 결제부터 매장 운영, 정산까지 이어지는 서비스입니다.</span><span class="en"><span lang="ko">지페</span>: a service that runs from QR ordering and payment to store operations and settlement.</span></p>
+      <p class="body"><span class="ko">손님은 앱에서 매장을 찾고 주문하고 결제합니다. 사장님은 가맹점 앱과 PC POS에서 주문을 받고 메뉴와 매출을 관리합니다.</span><span class="en">Customers find a place, order and pay in the app. Owners take the orders and manage menus and sales in the store app or on a PC POS.</span></p>
+      <div class="links">
+        <a href="https://ai-gpayments.com/" target="_blank" rel="noopener">ai-gpayments.com ↗</a>
+        <a href="https://ai-gpayments.com/shopingmall/" target="_blank" rel="noopener"><span class="ko">지페 쇼핑몰 ↗</span><span class="en">GPAY Mall ↗</span></a>
+      </div>
+    </div>
+    <div class="shot site"><img src="img/gp-site.webp" width="1900" height="1168" alt="ai-gpayments.com 첫 화면: 뚝배기 사진 위의 문구 줄 서지 말고 지페하세요" data-en="ai-gpayments.com home page: a hot stone pot with a headline telling people to skip the queue and pay with GPAY" loading="lazy"></div>
+    <div>
+    <ul class="screens">
+      <li><div class="phone"><img src="img/gp-pay.webp" width="664" height="1404" alt="지페 다중결제 화면: 36,000원을 카드 3장으로 나눠 결제" data-en="Split payment screen: 36,000 won shared between three cards" loading="lazy"></div>
+        <h4><span class="ko">다중결제</span><span class="en">Split payment</span></h4><p><span class="ko">슬라이더로 금액을 나눠 카드 최대 3장으로 한 번에 결제합니다.</span><span class="en">Sliders share one bill between up to three cards.</span></p></li>
+      <li><div class="phone"><img src="img/gp-ai.webp" width="664" height="1404" alt="지페 AI 주문 화면: 근처에 뭐 있어라는 질문에 매장 두 곳을 추천" data-en="AI ordering screen: the assistant suggests two places nearby" loading="lazy"></div>
+        <h4><span class="ko">AI 주문</span><span class="en">AI ordering</span></h4><p><span class="ko">말하듯 물으면 가까운 매장과 메뉴를 추천하고 주문까지 이어집니다.</span><span class="en">Ask in plain words, get nearby places and menus, then order.</span></p></li>
+      <li><div class="phone"><img src="img/gp-map.webp" width="664" height="1404" alt="지페 주변 상점 화면: 지도와 가까운 가맹점 목록" data-en="Nearby stores screen: a map with a list of the closest places" loading="lazy"></div>
+        <h4><span class="ko">주변 상점</span><span class="en">Nearby stores</span></h4><p><span class="ko">거리, 매장식사, 포장주문 필터로 지도에서 가맹점을 찾습니다.</span><span class="en">A map with filters for distance, dine-in and takeaway.</span></p></li>
+      <li><div class="phone"><img src="img/gp-store.webp" width="664" height="1404" alt="가맹점 주문 접수 화면: 테이블별 결제와 조리 상태" data-en="Store order screen: payment and cooking status for each table" loading="lazy"></div>
+        <h4><span class="ko">가맹점 주문 접수</span><span class="en">Store orders</span></h4><p><span class="ko">테이블마다 결제와 조리 상태를 색으로 구분합니다.</span><span class="en">Colour shows what is paid and what is cooking at each table.</span></p></li>
+    </ul>
+    <p class="note mono"><span class="ko">ai-gpayments.com에 공개된 예시 화면입니다.</span><span class="en">Sample screens published on ai-gpayments.com.</span></p>
     </div>
     <div class="grid3">
     <article class="mini"><p class="mono"><span class="ko">고객용 앱</span><span class="en">Customer app</span></p><h4 lang="ko">지페</h4><p><span class="ko">테이블의 QR을 찍고 메뉴를 고르고 결제합니다. 여러 카드로 나눠 내는 다중결제, 포장 주문, 주변 할인 매장, AI 주문을 담았습니다.</span><span class="en">Scan the QR at the table, pick from the menu and pay. Includes split payment across cards, takeaway, nearby deals and AI ordering.</span></p></article>
@@ -486,6 +525,30 @@ main:focus { outline: 0; }
     <div class="txt">
       <p class="body"><span class="ko">브랜드 작업도 맡았습니다: 리브랜딩, 명함, QR 스탠드, 포스터와 배너, 인스타그램 커버, 3D 캐릭터, 광고 시리즈 Pocket Café.</span><span class="en">I also handled brand work: rebranding, business cards, QR stands, posters and banners, Instagram covers, 3D characters and the Pocket Café ad series.</span></p>
     </div>
+  </article>
+
+  <article class="case show mall" id="mall">
+    <div class="txt two">
+      <div>
+      <p class="tag mono"><span class="ko">AI G-Payments · 온라인 쇼핑몰</span><span class="en">AI G-Payments · Online store</span></p>
+      <h3><span class="ko">지페 쇼핑몰</span><span class="en">GPAY Mall</span></h3>
+      <p class="lead"><span class="ko">여러 가맹점의 상품을 한곳에서 찾고 주문합니다.</span><span class="en">Products from many sellers, found and ordered in one place.</span></p>
+      </div>
+      <div>
+      <p class="body"><span class="ko">첫 화면은 검색에서 시작합니다. AI 검색과 13개 카테고리가 먼저 보이고, 할인 상품, 할인매장, 리뷰 이벤트가 이어집니다. 상품 카드에는 할인율, 가격, 평점, 마일리지를 같은 순서로 배치했습니다. 타임딜과 반응형 배너도 설계했습니다.</span><span class="en">The home page starts with search. AI search and 13 categories come first, followed by deals, discount stores and review events. Every product card shows discount, price, rating and mileage in the same order. I also designed the time deals and responsive banners.</span></p>
+      <dl class="spec">
+        <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">UI 디자인 · 프론트엔드</span><span class="en">UI design · frontend</span></dd></div>
+        <div><dt><span class="ko">화면</span><span class="en">Screens</span></dt><dd><span class="ko">데스크톱 · 모바일</span><span class="en">Desktop · mobile</span></dd></div>
+        <div><dt><span class="ko">상태</span><span class="en">Status</span></dt><dd><span class="ko">운영 중</span><span class="en">Live</span></dd></div>
+      </dl>
+      <div class="links"><a href="https://ai-gpayments.com/shopingmall/" target="_blank" rel="noopener"><span class="ko">쇼핑몰 열기 ↗</span><span class="en">Open the store ↗</span></a></div>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="shot"><img src="img/mall-home.webp" width="1900" height="1148" alt="지페 쇼핑몰 첫 화면: 검색창, 카테고리, 쇼핑백을 든 두 캐릭터" data-en="GPAY Mall home page: search bar, categories and two characters carrying shopping bags" loading="lazy"></div>
+      <div class="phone"><img src="img/mall-phone.webp" width="640" height="1385" alt="지페 쇼핑몰 모바일 첫 화면" data-en="GPAY Mall home page on a phone" loading="lazy"></div>
+    </div>
+    <div class="shot more"><img src="img/mall-products.webp" width="1900" height="916" alt="지페 쇼핑몰 상품 배너와 할인 상품 카드" data-en="GPAY Mall product banner and a row of discounted product cards" loading="lazy"></div>
   </article>
 
   <div class="head">
