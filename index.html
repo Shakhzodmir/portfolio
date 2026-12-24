@@ -32,8 +32,6 @@
   --glow-bg: #e7dcff; --glow-fg: #3d2385; --glow-ac: #b0206c;
   --odim-bg: #16132e; --odim-fg: #eeecff; --odim-ac: #36c48f;
   --gap-bg: #e6f3f1; --gap-fg: #0f4a52; --gap-ac: #0f7480;
-  --dal-bg: #10291f; --dal-fg: #e9f7ef; --dal-ac: #35c27a;
-  --trv-bg: #dfe8f1; --trv-fg: #14283c; --trv-ac: #0f669c;
   --gp-bg: #0a2a6a; --gp-bg2: #2343a0; --gp-fg: #f1f5ff; --gp-ac: #b3d0ff;
   --key-bg: #f6e6e0; --key-fg: #5b3a36; --key-ac: #83601a;
   --display: "Bricolage Grotesque", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -52,6 +50,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 .page[data-lang="ko"] .en, .page[data-lang="en"] .ko { display: none; }
+main:focus { outline: 0; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
@@ -66,26 +65,36 @@ ul, ol { list-style: none; }
 .lang button { font: 500 12px var(--mono); letter-spacing: .08em; color: var(--mute); background: none; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--text); color: var(--ink); }
 
-/* hero */
-.word { font-family: var(--display); font-weight: 800; font-size: clamp(84px, 23.5vw, 330px); line-height: .82; letter-spacing: -.055em; margin-left: -.04em; padding-top: 10px; }
-.ruler { display: flex; align-items: center; gap: 12px; color: var(--violet); margin-top: 22px; }
+/* hero: the wordmark and the portrait share one stage */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 34vw, 440px); gap: clamp(20px, 3vw, 44px); align-items: center; padding-block: 14px 40px; }
+.word { font-family: var(--display); font-weight: 800; font-size: clamp(76px, 17.4vw, 234px); line-height: .82; letter-spacing: -.055em; margin-left: -.04em; padding-top: 10px; white-space: nowrap; }
+.ruler { display: flex; align-items: center; gap: 12px; color: var(--violet); margin-top: 26px; }
 .ruler::before, .ruler::after { content: ""; height: 9px; border-left: 1px solid var(--violet); }
 .ruler span { white-space: nowrap; }
 .ruler b { flex: 1; height: 1px; background: var(--violet); opacity: .55; min-width: 12px; }
-.intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; padding-block: 40px 44px; align-items: end; }
-.intro h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 52px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; margin-top: 34px; }
 .nb { white-space: nowrap; }
-.intro p { color: var(--mute); max-width: 56ch; margin-top: 18px; }
+.hero .say > p { color: var(--mute); max-width: 54ch; margin-top: 16px; }
+.pose { position: relative; aspect-ratio: 460 / 560; }
+.doodle { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arch { position: absolute; left: 17%; right: 17%; bottom: 5%; top: 13%; }
+.arch::before { content: ""; position: absolute; inset: 5% -9% -5%; border-radius: 50% 50% 32px 32px / 37% 37% 32px 32px; background: linear-gradient(170deg, var(--violet), #5b34d6); }
+.arch img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; border-radius: 50% 50% 24px 24px / 33% 33% 24px 24px; }
+.st { position: absolute; display: block; border-radius: 20px; border: 4px solid #fff; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.s1 { width: 23%; left: 1%; top: 58%; rotate: -10deg; }
+.s2 { width: 21%; right: 1%; top: 24%; rotate: 9deg; border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.s3 { width: 26%; right: 0; bottom: 3%; rotate: -6deg; }
+.s4 { width: 28%; left: 3%; bottom: 0; rotate: 6deg; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); transition: transform .15s, background .15s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.fill { background: var(--violet); border-color: var(--violet); color: #14092e; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-.facts li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.facts li:nth-child(odd) { padding-right: 16px; }
-.facts strong { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+.facts li { padding: 20px 20px 20px 0; }
+.facts li + li { border-left: 1px solid var(--line); padding-left: 20px; }
+.facts strong { display: block; font-family: var(--display); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .facts li > span { color: var(--mute); font-size: 13px; }
-.reel { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.6vw, 22px); align-items: start; height: clamp(190px, 30vw, 388px); overflow: hidden; }
+.reel { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.6vw, 22px); align-items: start; height: clamp(190px, 30vw, 388px); overflow: hidden; margin-top: 90px; }
 .reel img { width: 100%; display: block; border-radius: clamp(12px, 2vw, 28px) clamp(12px, 2vw, 28px) 0 0; border: 1px solid var(--line); border-bottom: 0; }
 .reel img:nth-child(even) { margin-top: 12%; }
 
@@ -93,10 +102,11 @@ ul, ol { list-style: none; }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-block: 84px 26px; }
 .head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.02em; line-height: 1.1; }
 .head p { color: var(--mute); max-width: 46ch; }
+.reel + .head { padding-top: 64px; }
+.head.small h2 { font-size: clamp(26px, 3vw, 34px); }
 
 /* cases */
-.case { border-radius: 28px; padding: clamp(22px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); margin-bottom: 22px; overflow: hidden; background: var(--bg); color: var(--fg); }
-.case.flip .txt { order: 2; }
+.case { border-radius: 28px; padding: clamp(22px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); margin-bottom: 22px; overflow: hidden; overflow: clip; background: var(--bg); color: var(--fg); }
 .case .tag { color: var(--ac); }
 .case h3 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 64px); line-height: 1; letter-spacing: -.03em; margin-top: 12px; }
 .case .lead { font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; line-height: 1.45; margin-top: 16px; text-wrap: balance; }
@@ -114,9 +124,6 @@ ul, ol { list-style: none; }
 .phone:nth-child(2) { margin-top: 44px; }
 .shot { border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); box-shadow: 0 18px 40px rgba(0,0,0,.2); }
 .case:not(.key) > .vis { align-self: center; }
-.vis.stack { flex-direction: column; align-items: stretch; }
-.kiosks { display: grid; --g: clamp(10px, 1.4vw, 18px); grid-template-columns: calc((100% - var(--g) - 6px) / 3 * 2 + 6px) minmax(0, 1fr); gap: var(--g); align-content: center; align-items: start; }
-.kiosks .screen:first-child { grid-row: span 2; }
 .expo { grid-column: 1 / -1; order: 3; }
 .expo ul { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr) minmax(0, 9fr); gap: clamp(10px, 1.4vw, 18px); }
 .expo img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 4; border-radius: 14px; }
@@ -125,17 +132,12 @@ ul, ol { list-style: none; }
 .expo figcaption { color: var(--ac); margin-top: 14px; }
 .screen { border-radius: 12px; overflow: hidden; border: 4px solid color-mix(in srgb, var(--fg) 88%, transparent); box-shadow: 0 18px 40px rgba(0,0,0,.22); }
 .screen img { display: block; width: 100%; }
-.site { position: relative; padding: 0 0 34px; }
-.site .shot { margin-right: 9%; }
-.site .phone { position: absolute; right: 0; bottom: 0; width: 25%; border-width: 4px; }
 .pair .vis .phone { border-width: 4px; border-radius: clamp(12px, 1.6vw, 20px); }
 .madie { --bg: var(--madie-bg); --fg: var(--madie-fg); --ac: var(--madie-ac); }
 .aion { --bg: var(--aion-bg); --fg: var(--aion-fg); --ac: var(--aion-ac); background: linear-gradient(135deg, var(--aion-bg) 30%, var(--aion-bg2)); }
 .glow { --bg: var(--glow-bg); --fg: var(--glow-fg); --ac: var(--glow-ac); }
 .odim { --bg: var(--odim-bg); --fg: var(--odim-fg); --ac: var(--odim-ac); border: 1px solid var(--line); }
 .gap { --bg: var(--gap-bg); --fg: var(--gap-fg); --ac: var(--gap-ac); }
-.dal { --bg: var(--dal-bg); --fg: var(--dal-fg); --ac: var(--dal-ac); }
-.trv { --bg: var(--trv-bg); --fg: var(--trv-fg); --ac: var(--trv-ac); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .pair .case { grid-template-columns: 1fr; margin-bottom: 0; align-content: start; }
 .pair .case > :last-child { align-self: center; }
@@ -147,26 +149,13 @@ ul, ol { list-style: none; }
 .mini h4 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
 .mini p:not(.mono) { color: var(--mute); font-size: 14.5px; }
 .cards { display: grid; gap: 22px; margin-top: 22px; }
-.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
 .card .pic { background: var(--stage, #1d1d29); border-bottom: 1px solid var(--line); }
 .card .pic > img { display: block; width: 100%; }
-.card .pic > a { display: block; }
-.card .pic.dev { padding: 28px 0 28px; }
-.card .pic.dev img { display: block; aspect-ratio: 590 / 1278; object-fit: cover; object-position: top; width: 66%; max-width: 230px; margin-inline: auto; border-radius: 18px; border: 4px solid #14141c; }
 .card .info { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card .mono { color: var(--violet); }
 .card h3 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.12; letter-spacing: -.01em; }
 .card p:not(.mono) { color: var(--mute); font-size: 14.5px; }
-.card .go { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; font-size: 14px; }
-.card .go a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--violet); }
-.card .go a:hover { color: var(--violet); }
-.card.link { transition: transform .15s, border-color .15s; }
-.card.link:hover { transform: translateY(-3px); border-color: var(--violet); }
-.card.link .go a::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }
-.card.link .go a:focus-visible { outline: 0; }
-.card.link:focus-within:has(a:focus-visible) { outline: 2px solid var(--violet); outline-offset: 3px; }
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.81fr); gap: 14px; padding: 22px; align-items: center; }
 .posters img { display: block; width: 100%; border-radius: 12px; }
 .posters .wide { border-radius: 0; }
@@ -180,10 +169,76 @@ ul, ol { list-style: none; }
 .key .vis { flex-direction: column; gap: clamp(10px, 1.4vw, 18px); }
 .key .row { display: grid; gap: clamp(10px, 1.4vw, 18px); width: 100%; }
 .key .row.a { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-.key .row.b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .key .phone { max-width: none; margin: 0; }
 .key .logo { background: #f8ece7; display: flex; align-items: center; }
-.key .row.b img { aspect-ratio: 1; object-fit: cover; }
+
+/* showcase cases: text in two columns, large screens running off the bottom edge */
+.case.show { grid-template-columns: 1fr; padding-bottom: 0; }
+.txt.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+.case.show h3 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.045em; }
+.case.show .lead { font-size: clamp(18px, 2vw, 25px); margin-top: 22px; }
+.stage { height: min(45vw, 560px); gap: clamp(12px, 2.6vw, 34px); padding-top: 8px; }
+.glow .stage { height: min(38vw, 480px); }
+.stage .phone { flex: 0 0 27%; max-width: 310px; border-width: 7px; border-radius: clamp(20px, 3vw, 40px); box-shadow: 0 30px 60px rgba(0,0,0,.28); }
+.stage .phone:nth-child(1), .stage .phone:nth-child(3) { margin-top: clamp(30px, 6vw, 84px); }
+.stage .phone:nth-child(2) { margin-top: 0; }
+.madie { background: radial-gradient(90% 60% at 50% 100%, #f7b9bf, transparent), var(--madie-bg); }
+.glow { background: radial-gradient(90% 65% at 50% 100%, #ff9fd6, transparent), linear-gradient(160deg, #e7dcff, #d3c0ff); }
+.gp { position: relative; }
+.gp > :not(.qr) { position: relative; }
+.gp .txt:first-of-type { max-width: 62%; }
+.gp h3 { font-size: clamp(40px, 7vw, 92px); letter-spacing: -.04em; }
+.gp .qr { position: absolute; width: clamp(170px, 27vw, 330px); right: -3%; top: -60px; rotate: 10deg; opacity: .5; }
+.aion { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.aion h3 { font-size: clamp(40px, 6vw, 82px); letter-spacing: -.04em; }
+.stop { margin: 0; display: flex; flex-direction: column; }
+.stop figcaption { color: var(--ac); margin-top: 12px; }
+.stop img { flex: 1; min-height: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 14% 60%; border-radius: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+.kiosks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 18px); }
+.kiosks img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.key h3, .raya h3 { font-size: clamp(38px, 5.6vw, 74px); }
+.key .row.c { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr) minmax(0, 1fr); }
+.row.c img { height: 100%; object-fit: cover; }
+.raya { --bg: #17233a; --fg: #f4ecd8; --ac: #dcb964; padding-top: 0; align-items: center; }
+.raya .wide { grid-column: 1 / -1; margin-inline: calc(-1 * clamp(22px, 4vw, 52px)); }
+.raya .wide { background: #222222; }
+.raya .wide img { display: block; width: min(100%, 760px); margin-inline: auto; }
+.logo2 img { display: block; width: 100%; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); }
+.four { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 18px); }
+.four img { display: block; width: 100%; aspect-ratio: 3 / 5; object-fit: cover; object-position: 50% 0; border-radius: 16px; }
+.card.wide2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.wide2 .pic { border: 0; }
+.wide2 .info { justify-content: center; padding: 32px; }
+.wide2 h3 { font-size: 34px; }
+
+/* earlier UI/UX designs: small thumbnails */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; }
+.tile { position: relative; }
+.thumb { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--stage, var(--panel)); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.thumb.app { padding-top: 20px; }
+.thumb.app img { width: 40%; height: auto; margin-inline: auto; border-radius: 14px 14px 0 0; border: 3px solid #14141c; border-bottom: 0; }
+.tile h3 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.2; margin-top: 12px; }
+.tile .mono { color: var(--mute); letter-spacing: .02em; text-transform: none; margin-top: 3px; }
+.tile .go { font-weight: 600; font-size: 13.5px; margin-top: 4px; }
+.tile .go a { color: var(--violet); text-decoration: none; }
+.tile .go a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.tile .go a:focus-visible { outline: 0; }
+.tile:focus-within:has(a:focus-visible) { outline: 2px solid var(--violet); outline-offset: 5px; border-radius: 16px; }
+.tile .thumb { transition: transform .15s, border-color .15s; }
+.tile.link:hover .thumb { transform: translateY(-3px); border-color: var(--violet); }
+
+/* movement: only transforms, so nothing is hidden where it is not supported */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes float { 50% { translate: 0 -9px; } }
+  .st { animation: float 6s ease-in-out infinite; }
+  .s2, .s4 { animation-delay: -3s; }
+  @supports (animation-timeline: view()) {
+    @keyframes rise { from { transform: translateY(90px); } to { transform: none; } }
+    .stage .phone { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .stage .phone:nth-child(2) { animation-range: entry 0% cover 28%; }
+  }
+}
 
 /* process + skills */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -203,8 +258,6 @@ ul, ol { list-style: none; }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.me { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 32px; align-items: start; }
-.me > img { display: block; width: 245px; border-radius: 24px; border: 1px solid var(--line); }
 .bio p { color: var(--mute); text-wrap: pretty; }
 .bio p + p { margin-top: 14px; }
 .bio .first { color: var(--text); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; font-weight: 500; }
@@ -230,46 +283,66 @@ ul, ol { list-style: none; }
 .foot a { color: var(--text); text-decoration: none; margin-right: 18px; }
 .foot a:hover { color: var(--violet); }
 
+@media (max-width: 1000px) { .aion { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
-  .intro, .case, .about, .pair { grid-template-columns: 1fr; }
-  .case.flip .txt { order: 0; }
+  .hero, .case, .aion, .about, .pair { grid-template-columns: minmax(0, 1fr); }
+  .word { font-size: clamp(84px, 27vw, 240px); }
+  .pose { width: min(100%, 420px); margin-inline: auto; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .txt.two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .gp .txt:first-of-type { max-width: none; padding-top: 90px; }
   .skills { grid-template-columns: 1fr 1fr; }
   .grid3 { grid-template-columns: 1fr; }
+  .tiles { gap: 24px 16px; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps li { border-right: 0; padding-left: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
   .head { padding-block: 60px 22px; }
 }
 @media (max-width: 560px) {
-  .skills, .steps, .cards.two, .cards.three, .me { grid-template-columns: 1fr; }
+  .skills, .steps, .card.wide2 { grid-template-columns: minmax(0, 1fr); }
+  .stage { height: 84vw; }
+  .glow .stage { height: 70vw; }
+  .reel { height: 48vw; }
+  .kiosks { grid-template-columns: repeat(3, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .kiosks .screen { scroll-snap-align: start; }
+  .stage .phone { flex-basis: 56%; }
   .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px; }
   .posters .wide { grid-column: 1 / -1; }
-  .expo ul { grid-template-columns: 1fr 1fr; }
+  .expo ul, .four { grid-template-columns: 1fr 1fr; }
   .expo li:first-child { grid-column: 1 / -1; }
-  .me > img { width: 200px; }
+  .four img { aspect-ratio: 3 / 4.4; }
+  .key .row.c { grid-template-columns: 1fr 1fr; }
+  .key .row.c > :first-child { grid-column: 1 / -1; }
+  .wide2 .info { padding: 22px 24px 26px; }
+  .thumb.app { padding-top: 12px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile h3 { font-size: 16px; }
+  .gp .qr { width: 150px; }
   .foot a { display: inline-block; padding-block: 6px; }
   .time li { grid-template-columns: 1fr; gap: 2px; }
   .nav ul { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 4px 10px; }
-  .card .pic.dev img { width: 54%; }
   .nav ul a { display: inline-block; padding-block: 6px; }
   .ruler { flex-wrap: wrap; gap: 4px 10px; }
   .ruler b, .ruler::before, .ruler::after { display: none; }
-  .reel { grid-template-columns: repeat(3, 1fr); }
+  .reel { grid-template-columns: repeat(3, 1fr); margin-top: 60px; }
   .reel img:nth-child(n+4) { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .links a, .card.link { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .links a, .tile .thumb { transition: none; } }
 </style>
 </head>
 <body>
 
 <div class="page" id="page" data-lang="ko">
-<a class="skip" href="#work"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to the work</span></a>
+<a class="skip" href="#main"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
 <header class="wrap">
   <nav class="nav" id="nav" aria-label="주 메뉴">
     <a class="brand" href="#top">SHAKH<i>.</i></a>
     <ul>
+      <li><a href="#about"><span class="ko">소개</span><span class="en">About</span></a></li>
       <li><a href="#work"><span class="ko">작업</span><span class="en">Work</span></a></li>
       <li><a href="#how"><span class="ko">일하는 방식</span><span class="en">How I work</span></a></li>
-      <li><a href="#about"><span class="ko">소개</span><span class="en">About</span></a></li>
       <li><a href="resume.html"><span class="ko">이력서</span><span class="en">Resume</span></a></li>
       <li><a href="#contact"><span class="ko">연락처</span><span class="en">Contact</span></a></li>
     </ul>
@@ -278,28 +351,76 @@ ul, ol { list-style: none; }
     </span>
   </nav>
 
-  <div id="top" class="word" role="img" aria-label="SHAKH.">SHAKH<i>.</i></div>
-  <div class="ruler mono"><span>Product Designer</span><b></b><span>×</span><b></b><span>Frontend Developer</span></div>
-
-  <section class="intro">
-    <div>
+  <section class="hero" id="top">
+    <div class="say">
+      <div class="word" role="img" aria-label="SHAKH.">SHAKH<i>.</i></div>
+      <div class="ruler mono"><span>Product Designer</span><b></b><span>×</span><b></b><span>Frontend Developer</span></div>
       <h1><span class="ko">디자인하고 <span class="nb">직접 만들어 출시합니다.</span></span><span class="en"><span class="nb">I design it,</span> <span class="nb">build it, and ship it.</span></span></h1>
-      <p><span class="ko">미랄리에브 샤흐저드(이로운)입니다. UI/UX 디자인부터 프론트엔드 구현, 스토어 출시, 서버 설정까지 직접 합니다. 시안에서 끝내지 않고 실제로 동작하는 제품으로 완성합니다.</span><span class="en">I'm Miraliev Shakhzod. I take a product from UI/UX design through frontend code to store release and server setup, so the work ends as a running product, not a mock-up.</span></p>
+      <p><span class="ko">UI/UX 디자인부터 프론트엔드 구현, 스토어 출시, 서버 설정까지 직접 합니다. 시안에서 끝내지 않고 실제로 동작하는 제품으로 완성합니다.</span><span class="en">I take a product from UI/UX design through frontend code to store release and server setup, so the work ends as a running product, not a mock-up.</span></p>
       <div class="cta">
         <a class="btn fill" href="#work"><span class="ko">작업 보기</span><span class="en">See the work</span></a>
         <a class="btn" href="#contact"><span class="ko">프로젝트 문의</span><span class="en">Start a project</span></a>
       </div>
     </div>
+    <div class="pose">
+      <svg class="doodle" viewBox="0 0 460 560" fill="none" stroke="#9d7bff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M62 86c-26-6-34-36-8-46 30-12 62 10 54 36-8 28-56 34-76 10M58 68c-8-10 6-20 18-14 12 8 2 22-10 20"/>
+        <path d="M386 40l7 17 18 1-14 12 5 18-16-10-15 10 4-18-14-12 18-1z"/>
+        <path d="M28 214c-14-16 4-32 14-16 8-18 30-4 16 14l-14 18zM44 230c-6 20 12 30 2 52"/>
+        <path d="M414 178c-16-8-34 8-28 26 6 16 30 20 40 4 8-14 2-26-12-30zM378 206c-18 12-14 20 8 12 24-8 54-30 60-42 4-10-8-8-22-2"/>
+        <path d="M428 330c10 16-14 22-6 38s16 14 8 32M418 392l12 10 10-14"/>
+        <path d="M200 14l4 16M226 8l-3 16M250 16l-10 13"/>
+      </svg>
+      <div class="arch"><img src="img/portrait-cap.webp" width="616" height="784" alt="파란 모자를 쓴 미랄리에브 샤흐저드" data-en="Miraliev Shakhzod in a blue cap"></div>
+      <img class="st s1" src="img/st-bit.webp" width="190" height="190" alt="">
+      <img class="st s2" src="img/st-raya.webp" width="260" height="273" alt="">
+      <img class="st s3" src="img/st-keylin.webp" width="260" height="210" alt="">
+      <img class="st s4" src="img/st-madie.webp" width="260" height="155" alt="">
+    </div>
+  </section>
     <ul class="facts">
-      <li><strong>2,500+</strong><span><span class="ko">Korean with Madie 사용자</span><span class="en">people use Korean with Madie</span></span></li>
+      <li><strong>3,000+</strong><span><span class="ko">Korean with Madie 사용자</span><span class="en">people use Korean with Madie</span></span></li>
       <li><strong>440</strong><span><span class="ko">GLOW 게임 레벨</span><span class="en">levels in GLOW</span></span></li>
       <li><strong>MFA</strong><span><span class="ko">인하대학교 디자인융합 석사</span><span class="en">Design Convergence, Inha University</span></span></li>
       <li><strong>4<span class="ko">개 언어</span></strong><span><span class="ko">한국어, 영어, 러시아어, 우즈베크어</span><span class="en">languages: Korean, English, Russian, Uzbek</span></span></li>
     </ul>
-  </section>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main" tabindex="-1">
+  <div class="head" id="about">
+    <h2><span class="ko">자기소개</span><span class="en">About me</span></h2>
+  </div>
+  <section class="about">
+    <div>
+      <div class="bio">
+          <p class="first"><span class="ko">미랄리에브 샤흐저드(이로운)입니다. 우즈베키스탄 타슈켄트에서 왔습니다. 타슈켄트 한국교육원에서 3년 동안 한국어를 배웠고, 2019년 경남대학교에 장학생으로 입학하면서 한국 생활을 시작했습니다.</span><span class="en">I'm Miraliev Shakhzod, from Tashkent, Uzbekistan. After three years of Korean at the Korean Education Center there, I came to Korea in 2019 as a scholarship student at Kyungnam University.</span></p>
+          <p><span class="ko">학부에서는 항공서비스를 전공했고, 인하대학교 대학원에서 디자인융합 석사 학위를 받았습니다. 석사 논문에서는 버스 정류장의 공공 정보 화면을 연구했습니다. 지금은 ㈜에이아이지페이먼츠 개발팀에서 결제 서비스의 UI를 디자인하고 프론트엔드를 구현합니다. 새로운 도구를 빨리 익히고, 디테일을 끝까지 다듬습니다.</span><span class="en">I majored in aviation service, then earned an MFA in Design Convergence at Inha University with a thesis on public information screens for bus stops. Now I design the UI and build the frontend of payment services on the dev team at <span class="nb">AI G-Payments</span>. I pick up new tools quickly and keep working on details until they are finished.</span></p>
+          <p><span class="ko">한국 이름 ‘이로운’은 늘 다른 사람을 먼저 생각하고 돕는다는 친구들의 말에서 나왔습니다.</span><span class="en">My Korean name is <span lang="ko">이로운</span>. It comes from what friends say about me: that I always think of others first and help.</span></p>
+      </div>
+      <dl class="tongues">
+        <div><dt><span class="ko">우즈베크어</span><span class="en">Uzbek</span></dt><dd><span class="ko">모국어</span><span class="en">Native</span></dd></div>
+        <div><dt><span class="ko">러시아어</span><span class="en">Russian</span></dt><dd><span class="ko">모국어</span><span class="en">Native</span></dd></div>
+        <div><dt><span class="ko">한국어</span><span class="en">Korean</span></dt><dd><span class="ko">TOPIK 4급</span><span class="en">TOPIK 4</span></dd></div>
+        <div><dt><span class="ko">영어</span><span class="en">English</span></dt><dd><span class="ko">비즈니스 회화</span><span class="en">Business conversation</span></dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn fill" href="resume.html"><span class="ko">이력서 보기</span><span class="en">Open resume</span></a>
+        <a class="btn ko" href="resume/Resume_Shakhzod_KO.pdf" download>PDF 다운로드 (한국어)</a>
+        <a class="btn en" href="resume/Resume_Shakhzod_EN.pdf" download>Download PDF (English)</a>
+      </div>
+    </div>
+    <div>
+    <h3><span class="ko">경력과 학력</span><span class="en">Work and study</span></h3>
+    <ul class="time">
+      <li><span class="mono">2026.04 – <span class="ko">현재</span><span class="en">present</span></span><div><b><span class="ko">㈜에이아이지페이먼츠 · 개발팀 대리</span><span class="en">AI G-Payments · Assistant Manager, Dev Team</span></b><span class="sub"><span class="ko">QR 주문·결제 서비스 지페, 지페스토어, GPAY 정산의 UI 디자인과 프론트엔드</span><span class="en">UI design and frontend for the QR ordering and payment service <span lang="ko">지페</span>, <span lang="ko">지페스토어</span> and GPAY settlement</span></span></div></li>
+      <li><span class="mono">2025 – <span class="ko">현재</span><span class="en">present</span></span><div><b><span class="ko">프리랜서 · 개인 프로젝트</span><span class="en">Freelance · own projects</span></b><span class="sub"><span class="ko">웹사이트와 랜딩 페이지, 로고와 브랜딩</span><span class="en">Websites and landing pages, logos and branding</span></span></div></li>
+      <li><span class="mono">2024.03 – 2026.02</span><div><b><span class="ko">인하대학교 대학원 · 디자인융합 석사 (MFA)</span><span class="en">Inha University · MFA, Design Convergence</span></b><span class="sub"><span class="ko">논문: 스마트 도시 대중교통을 위한 통합 멀티모달 공공 정보 인터페이스 디자인 연구</span><span class="en">Thesis: A Study on the Design of an Integrated Multimodal Public Information Interface for Smart Urban Transit System</span></span></div></li>
+      <li><span class="mono">2025</span><div><b><span class="ko">하비씨다 (Habsida)</span><span class="en">Habsida</span></b><span class="sub"><span class="ko">온라인 UI/UX 디자인 실무 과정 6개월 수료</span><span class="en">Six-month practical UI/UX design course, online, completed</span></span></div></li>
+      <li><span class="mono">2019.03 – 2023.02</span><div><b><span class="ko">경남대학교 · 학사</span><span class="en">Kyungnam University · BA</span></b><span class="sub"><span class="ko">관광학부 항공서비스전공</span><span class="en">Tourism, aviation service major</span></span></div></li>
+    </ul>
+    </div>
+  </section>
+
   <div class="reel" aria-hidden="true">
     <img src="img/madie-home.webp" width="560" height="1212" alt="">
     <img src="img/glow-board-en.webp" width="540" height="960" alt="">
@@ -307,14 +428,13 @@ ul, ol { list-style: none; }
     <img src="img/glow-concert-en.webp" width="540" height="960" alt="">
     <img src="img/madie-lessons.webp" width="560" height="1212" alt="">
   </div>
-</div>
 
-<main class="wrap">
   <div class="head" id="work">
     <h2><span class="ko">회사에서 만든 제품</span><span class="en">Products at work</span></h2>
     <p><span class="ko">㈜에이아이지페이먼츠 개발팀에서 운영 중인 세 제품의 UI를 디자인하고 프론트엔드를 구현했습니다. 백엔드는 팀과 함께 개발했습니다.</span><span class="en">On the <span class="nb">AI G-Payments</span> dev team I designed the UI and built the frontend for three live products. The backend was built with the team.</span></p>
   </div>
   <article class="case gp">
+    <img class="qr" src="img/qr-art.svg" width="25" height="25" alt="">
     <div class="txt">
       <p class="tag mono"><span class="ko">2026.04 – 현재 · 개발팀 대리</span><span class="en">2026.04 – present · Assistant Manager, Dev Team</span></p>
       <h3>AI G-Payments</h3>
@@ -332,33 +452,37 @@ ul, ol { list-style: none; }
 
   <div class="head">
     <h2><span class="ko">직접 만든 제품</span><span class="en">Products I built</span></h2>
-    <p><span class="ko">모두 지금 바로 사용해 볼 수 있습니다. 이미지는 실제 화면입니다.</span><span class="en">All of these are live and open to try. The images are real screens.</span></p>
+    <p><span class="ko">모두 지금 바로 사용해 볼 수 있습니다. 앱 화면은 모두 실제 화면입니다.</span><span class="en">All of these are live and open to try. The app screens are real.</span></p>
   </div>
 
-  <article class="case madie">
-    <div class="txt">
+  <article class="case show madie">
+    <div class="txt two">
+      <div>
       <p class="tag mono"><span class="ko">한국어 학습 플랫폼 · 웹 + 안드로이드</span><span class="en">Korean learning platform · Web + Android</span></p>
       <h3>Korean with Madie</h3>
       <p class="lead"><span class="ko">한글 첫 글자부터 TOPIK까지, 8개 모듈과 99개 레슨.</span><span class="en">From the first Hangul letter to TOPIK: 8 modules and 99 lessons.</span></p>
+      </div>
+      <div>
       <p class="body"><span class="ko">브랜드, 화면, 코드를 모두 처음부터 직접 만들었습니다. 미니게임 20여 개, 듣기 음원이 포함된 TOPIK 공식 기출문제 21회분, AI 튜터 Komdori, 사전과 번역기를 담았습니다. 해설은 러시아어, 우즈베크어, 카자흐어, 영어로 제공합니다. XP와 연속 학습 기록으로 꾸준한 학습을 돕습니다.</span><span class="en">I made the brand, the screens and the code from scratch. It has 20+ mini-games, 21 official TOPIK past papers with audio, the AI tutor Komdori, a dictionary and a translator, with explanations in Russian, Uzbek, Kazakh and English. XP and streaks encourage daily practice.</span></p>
       <dl class="spec">
         <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">기획 · 브랜딩 · UI/UX · 개발</span><span class="en">Concept · branding · UI/UX · development</span></dd></div>
         <div><dt><span class="ko">스택</span><span class="en">Stack</span></dt><dd>HTML · CSS · JavaScript · Firebase · PWA · Google Play</dd></div>
-        <div><dt><span class="ko">상태</span><span class="en">Status</span></dt><dd><span class="ko">운영 중 · 사용자 2,500명 이상</span><span class="en">Live · 2,500+ users</span></dd></div>
+        <div><dt><span class="ko">상태</span><span class="en">Status</span></dt><dd><span class="ko">운영 중 · 사용자 3,000명 이상</span><span class="en">Live · 3,000+ users</span></dd></div>
       </dl>
       <div class="links">
         <a href="https://koreanmadie.study/" target="_blank" rel="noopener">koreanmadie.study ↗</a>
         <a href="https://play.google.com/store/apps/details?id=study.koreanmadie.app" target="_blank" rel="noopener">Google Play ↗</a>
       </div>
+      </div>
     </div>
-    <div class="vis">
+    <div class="vis stage">
       <div class="phone"><img src="img/madie-home.webp" width="560" height="1212" alt="Korean with Madie 홈 화면: 인사말, 오늘의 목표, 집중 타이머" data-en="Korean with Madie: home screen with greeting, daily goal and focus timer" loading="lazy"></div>
       <div class="phone"><img src="img/madie-lessons.webp" width="560" height="1212" alt="Korean with Madie 레슨 목록: AI 수업, TOPIK 준비, 읽기" data-en="Korean with Madie: lesson map with AI lesson, TOPIK prep and reading" loading="lazy"></div>
       <div class="phone"><img src="img/madie-lesson.webp" width="560" height="1212" alt="Korean with Madie 첫 한글 레슨" data-en="Korean with Madie: first Hangul lesson" loading="lazy"></div>
     </div>
   </article>
 
-  <article class="case aion flip">
+  <article class="case aion">
     <div class="txt">
       <p class="tag mono"><span class="ko">석사 논문 프로젝트 · 인하대학교 2026</span><span class="en">Master's thesis · Inha University 2026</span></p>
       <h3>AION Smart Bus Stop</h3>
@@ -375,6 +499,7 @@ ul, ol { list-style: none; }
         <a href="https://shakhzodmir.github.io/smartcity/ui-kit.html" target="_blank" rel="noopener"><span class="ko">UI 키트 ↗</span><span class="en">UI kit ↗</span></a>
       </div>
     </div>
+    <figure class="stop"><img src="img/aion-stop.webp" width="744" height="882" alt="밤의 버스 정류장에서 AION 화면을 사용하는 사람 (합성 이미지)" data-en="Person using the AION screen at a bus stop at night (composite image)" loading="lazy"><figcaption class="mono"><span class="ko">설치 상상도 (합성 이미지)</span><span class="en">Concept visual (composite image)</span></figcaption></figure>
     <div class="kiosks">
       <div class="screen"><img src="img/aion-transit.webp" width="759" height="1350" alt="AION 정류장 화면: 버스 노선, 공지, 지하철 노선" data-en="AION bus stop screen: bus routes, announcements and metro lines" loading="lazy"></div>
       <div class="screen"><img src="img/aion-weather.webp" width="759" height="1350" alt="AION 날씨 탭: 현재 날씨, 시간별과 주간 예보" data-en="AION weather tab: current weather, hourly and weekly forecast" loading="lazy"></div>
@@ -390,11 +515,14 @@ ul, ol { list-style: none; }
     </figure>
   </article>
 
-  <article class="case glow">
-    <div class="txt">
+  <article class="case show glow">
+    <div class="txt two">
+      <div>
       <p class="tag mono"><span class="ko">음악 3매치 퍼즐 게임 · 웹</span><span class="en">Musical match-3 game · Web</span></p>
       <h3>GLOW</h3>
       <p class="lead"><span class="ko">조각을 맞출 때마다 음이 울리고, 마을이 살아나며 음악이 한 겹씩 쌓입니다.</span><span class="en">Every match plays a note; the town wakes up and its soundtrack builds layer by layer.</span></p>
+      </div>
+      <div>
       <p class="body"><span class="ko">22개 구역에 440개 레벨이 있습니다. 마스코트 Bit, 두 가지 UI 테마, 상점과 주크박스 화면을 디자인하고 Defold로 개발했습니다. 한국어, 영어, 러시아어를 지원합니다.</span><span class="en">440 levels across 22 districts. I made the screens and the brand, with the mascot Bit, two UI themes, a shop and a jukebox, and built it in Defold. It runs in Korean, English and Russian.</span></p>
       <dl class="spec">
         <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">게임 디자인 · UI · 브랜딩 · 개발</span><span class="en">Game design · UI · branding · development</span></dd></div>
@@ -404,8 +532,9 @@ ul, ol { list-style: none; }
       <div class="links">
         <a href="https://shakhzodmir.github.io/game/" target="_blank" rel="noopener"><span class="ko">플레이하기 ↗</span><span class="en">Play it ↗</span></a>
       </div>
+      </div>
     </div>
-    <div class="vis">
+    <div class="vis stage">
       <div class="phone"><img src="img/glow-board-en.webp" width="540" height="960" alt="GLOW 14레벨 화면: 음표, 별, 카세트 조각과 점수 효과" data-en="GLOW: level 14 board with note, star and cassette pieces and score effects" loading="lazy"></div>
       <div class="phone"><img src="img/glow-concert-en.webp" width="540" height="960" alt="GLOW 로파이 카페 구역의 콘서트 장면과 마스코트 Bit" data-en="GLOW: concert in the Lo-fi Café district with the mascot Bit" loading="lazy"></div>
       <div class="phone"><img src="img/glow-jukebox-en.webp" width="540" height="960" alt="GLOW 주크박스: 잠금 해제한 트랙 목록" data-en="GLOW: jukebox with unlocked tracks" loading="lazy"></div>
@@ -447,107 +576,8 @@ ul, ol { list-style: none; }
   </div>
 
   <div class="head">
-    <h2><span class="ko">UI/UX 시안</span><span class="en">UI/UX design work</span></h2>
-    <p><span class="ko">출시한 제품이 아니라 Figma로 설계한 디자인입니다. 일곱 개는 직접 눌러 볼 수 있는 데모로 만들었고, 데모 데이터는 예시입니다.</span><span class="en">These are Figma designs, not released products. Seven open as clickable demos with sample data.</span></p>
-  </div>
-
-  <div class="pair">
-    <article class="case dal">
-      <div class="txt">
-        <p class="tag mono"><span class="ko">농산물 직거래 모바일 앱</span><span class="en">Farm produce marketplace · Mobile</span></p>
-        <h3>Daladan</h3>
-        <p class="body"><span class="ko">농부는 프로필을 만들어 판매 글을 올리고, 구매자는 상품을 검색해 찜할 수 있습니다. 상품 카드에는 kg당 가격과 재고 톤수가 보입니다. 라이트와 다크 테마를 모두 설계했습니다.</span><span class="en">Farmers create a profile and post listings; buyers search and save. Each product card shows price per kilogram and stock in tonnes. Designed in light and dark themes.</span></p>
-        <div class="links"><a href="https://shakhzodmir.github.io/PROJECT/daladan-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 16개 화면 ↗</span><span class="en">Open the demo · 16 screens ↗</span></a></div>
-      </div>
-      <div class="vis">
-        <div class="phone"><img src="img/daladan-home.webp" width="393" height="844" alt="Daladan 홈: 검색, 카테고리, 상품 카드" data-en="Daladan home: search, categories and product cards" loading="lazy"></div>
-        <div class="phone"><img src="img/daladan-product.webp" width="393" height="844" alt="Daladan 상품 상세: kg당 가격과 재고 톤수" data-en="Daladan product page: price per kilogram and stock in tonnes" loading="lazy"></div>
-        <div class="phone"><img src="img/daladan-listing.webp" width="393" height="844" alt="Daladan 판매 글 등록 화면" data-en="Daladan: form for a new listing" loading="lazy"></div>
-      </div>
-    </article>
-    <article class="case trv">
-      <div class="txt">
-        <p class="tag mono"><span class="ko">여행 예약 웹사이트 · 반응형</span><span class="en">Travel booking website · Responsive</span></p>
-        <h3>Let's Travel</h3>
-        <p class="body"><span class="ko">호텔 검색, 인원 선택, 투어 목록, 상세와 예약까지 한 흐름입니다. 모든 화면을 1512, 768, 375px 세 너비로 설계했습니다.</span><span class="en">One flow from hotel search and guest selection to tour lists, details and booking. Every screen is designed at three widths: 1512, 768 and 375 px.</span></p>
-        <div class="links"><a href="https://shakhzodmir.github.io/PROJECT/lets-travel-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 8개 페이지 ↗</span><span class="en">Open the demo · 8 pages ↗</span></a></div>
-      </div>
-      <div class="site">
-        <div class="shot"><img src="img/travel-desktop.webp" width="1400" height="826" alt="Let's Travel 데스크톱 메인: 호텔 검색과 인기 여행지" data-en="Let's Travel desktop home: hotel search and popular destinations" loading="lazy"></div>
-        <div class="phone"><img src="img/travel-phone.webp" width="390" height="790" alt="Let's Travel 모바일 메인" data-en="Let's Travel home on a phone" loading="lazy"></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="cards two">
-    <article class="card link">
-      <div class="pic"><img src="img/oquv-markazi.webp" width="1400" height="817" alt="온라인 교육 플랫폼 메인 페이지" data-en="Online school home page" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">온라인 교육 플랫폼 · 웹</span><span class="en">Online school platform · Web</span></p>
-        <h3>Online O‘quv Markazi</h3>
-        <p><span class="ko">학생은 강의를 골라 결제한 뒤 수업을 듣고 과제를 합니다. 운영자는 수업을 등록하고 강사를 배정하며 요금제와 매출을 관리합니다. 데스크톱과 모바일 화면을 모두 설계했습니다.</span><span class="en">Students get a catalogue, payment, lessons and homework; staff publish lessons, assign teachers, manage plans and read sales analytics. Desktop and mobile.</span></p>
-        <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/oquv-markazi-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 27개 화면 ↗</span><span class="en">Open the demo · 27 screens ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card link">
-      <div class="pic"><img src="img/amal-it.webp" width="1008" height="588" alt="Amal IT 메인 페이지" data-en="Amal IT home page" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">IT 기업 웹사이트</span><span class="en">IT company website</span></p>
-        <h3>Amal IT</h3>
-        <p><span class="ko">메인, 회사 소개, 서비스, 포트폴리오, 뉴스와 기사 페이지. 두 가지 버전으로 설계했습니다.</span><span class="en">Home, about, services, portfolio, news and article pages, designed in two versions.</span></p>
-        <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/amal-it-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 8개 페이지 ↗</span><span class="en">Open the demo · 8 pages ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card">
-      <div class="pic"><img src="img/synexor.webp" width="1048" height="611" alt="SYNEXOR 랜딩 페이지의 메인과 서비스 화면" data-en="SYNEXOR landing: home and services screens" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">IT 기업 랜딩 페이지 · 콘셉트</span><span class="en">IT company landing page · Concept</span></p>
-        <h3>SYNEXOR</h3>
-        <p><span class="ko">다크 테마에 글래스 요소를 더했습니다. 데스크톱의 서비스 카드 3개는 모바일에서 간결한 목록으로 바뀝니다.</span><span class="en">Dark theme with glass elements. Three service cards on desktop become a compact list on mobile.</span></p>
-      </div>
-    </article>
-    <article class="card">
-      <div class="pic"><img src="img/woman-wear.webp" width="1400" height="817" alt="Woman Wear Shop 랜딩 페이지 화면 모음" data-en="Woman Wear Shop landing page screens" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">여성 의류 쇼핑몰 · 웹</span><span class="en">Women’s clothing store · Web</span></p>
-        <h3>Woman Wear Shop</h3>
-        <p><span class="ko">코랄색을 주로 쓴 쇼핑몰 랜딩 페이지입니다. 카테고리, 신상품, 시즌 컬렉션, 후기 영역으로 구성했습니다.</span><span class="en">A store landing page in coral with categories, new arrivals, a seasonal collection and reviews.</span></p>
-      </div>
-    </article>
-  </div>
-  <div class="cards three">
-    <article class="card link">
-      <div class="pic dev" style="--stage: #cfc6ff"><img src="img/huquq.webp" width="590" height="1278" alt="Huquq Maktabi 홈: 강의, 용어 사전, 자료실 메뉴" data-en="Huquq Maktabi home: courses, glossary and library menu" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">법률 교육 · 모바일 앱</span><span class="en">Legal education · Mobile app</span></p>
-        <h3>Huquq Maktabi</h3>
-        <p><span class="ko">강의, 자료실, 법률 용어 사전, 상담, 알림. 로그인과 비밀번호 찾기, 빈 화면 상태까지 설계했습니다.</span><span class="en">Courses, a library, a legal glossary, consultations and notifications, down to sign-in, password recovery and empty states.</span></p>
-        <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/huquq-maktabi-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 39개 화면 ↗</span><span class="en">Open the demo · 39 screens ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card link">
-      <div class="pic dev" style="--stage: #ffd9c2"><img src="img/cefr.webp" width="590" height="1278" alt="CEFR Center 홈: 시험 파트 선택과 규칙" data-en="CEFR Center home: test parts and rules" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">어학 시험 · 모바일 앱</span><span class="en">Language tests · Mobile app</span></p>
-        <h3>CEFR Center</h3>
-        <p><span class="ko">시험 규칙, 문제, 결과로 이어지는 흐름. 응시 기록과 인증서 화면이 있습니다.</span><span class="en">A flow from exam rules to questions to results, with attempt history and a certificate.</span></p>
-        <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/cefr-center-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 21개 화면 ↗</span><span class="en">Open the demo · 21 screens ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card link">
-      <div class="pic dev" style="--stage: #bfe2f8"><img src="img/kitchen.webp" width="393" height="844" alt="Kitchen App 메뉴 구성 화면: 요리 사진, 칼로리, 가격과 담기 버튼" data-en="Kitchen App meal builder: dish photo, calories, prices and add buttons" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">음식 주문 · 모바일 앱</span><span class="en">Food ordering · Mobile app</span></p>
-        <h3>Kitchen App</h3>
-        <p><span class="ko">카테고리, 가격과 칼로리가 보이는 메뉴 카드, 장바구니, 결제, 주문 내역.</span><span class="en">Categories, dish cards with price and calories, basket, payment and order history.</span></p>
-        <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/kitchen-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 열기 · 19개 화면 ↗</span><span class="en">Open the demo · 19 screens ↗</span></a></p>
-      </div>
-    </article>
-  </div>
-
-  <div class="head">
     <h2><span class="ko">브랜딩</span><span class="en">Branding</span></h2>
-    <p><span class="ko">로고에서 패키지, 간판, 공간까지 이어지는 작업입니다. KEYLIN과 Raya Style Beauty는 실제 매장입니다.</span><span class="en">From logo to packaging, signage and interior. KEYLIN and Raya Style Beauty are real shops.</span></p>
+    <p><span class="ko">로고에서 패키지, 간판, 공간까지 이어지는 작업입니다. KEYLIN과 Raya Style Beauty는 실제 매장이며, 쇼핑백과 사각 간판 이미지는 목업입니다.</span><span class="en">From logo to packaging, signage and interior. KEYLIN and Raya Style Beauty are real shops; the shopping bags and the square sign are mock-ups.</span></p>
   </div>
   <article class="case key">
     <div class="txt">
@@ -565,30 +595,40 @@ ul, ol { list-style: none; }
         <div class="shot logo"><img src="img/keylin-logo.webp" width="1000" height="806" alt="KEYLIN Cosmetics 로고: 금빛 열쇠와 손글씨 워드마크" data-en="KEYLIN Cosmetics logo: golden key with handwritten wordmark" loading="lazy"></div>
         <div class="phone"><img src="img/keylin-invitation.webp" width="390" height="844" alt="KEYLIN 매장 오픈 초대장 첫 화면" data-en="First screen of the KEYLIN opening invitation" loading="lazy"></div>
       </div>
-      <div class="row b">
-        <div class="shot"><img src="img/keylin-sign.webp" width="800" height="800" alt="타슈켄트 KEYLIN 매장의 원형 간판" data-en="Round sign of the KEYLIN shop in Tashkent" loading="lazy"></div>
-        <div class="shot"><img src="img/keylin-campaign.webp" width="800" height="1000" alt="작약과 스킨케어 제품이 있는 KEYLIN 캠페인 비주얼" data-en="KEYLIN campaign visual with peonies and skincare bottles" loading="lazy"></div>
-      </div>
+    </div>
+    <div class="row c">
+      <div class="shot"><img src="img/keylin-bags.webp" width="1400" height="956" alt="KEYLIN 로고가 들어간 쇼핑백 목업" data-en="Mock-up of shopping bags with the KEYLIN logo" loading="lazy"></div>
+      <div class="shot"><img src="img/keylin-sign.webp" width="800" height="800" alt="타슈켄트 KEYLIN 매장의 원형 간판" data-en="Round sign of the KEYLIN shop in Tashkent" loading="lazy"></div>
+      <div class="shot"><img src="img/keylin-campaign.webp" width="800" height="1000" alt="작약과 스킨케어 제품이 있는 KEYLIN 캠페인 비주얼" data-en="KEYLIN campaign visual with peonies and skincare bottles" loading="lazy"></div>
     </div>
   </article>
-  <div class="cards two">
-    <article class="card">
-      <div class="pic"><img src="img/raya-style.webp" width="888" height="666" alt="Raya Style Beauty 금색 로고, 간판 목업, 거울 로고, 실내, 벽면 로고" data-en="Raya Style Beauty: gold logo, sign mock-up, mirror logo, interior and wall emblem" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">뷰티 살롱 · 우즈베키스탄</span><span class="en">Beauty salon · Uzbekistan</span></p>
-        <h3>Raya Style Beauty</h3>
-        <p><span class="ko">로고, 인테리어, 간판을 함께 디자인해 그래픽과 공간을 하나로 이었습니다.</span><span class="en">Logo, interior and signage designed together, so graphics and space read as one.</span></p>
-      </div>
-    </article>
-    <article class="card">
-      <div class="pic"><img src="img/madie-brand.webp" width="960" height="720" alt="Korean with Madie 로고와 인스타그램 하이라이트 아이콘" data-en="Korean with Madie logo and Instagram highlight icons" loading="lazy"></div>
-      <div class="info">
-        <p class="mono"><span class="ko">브랜드 · SNS</span><span class="en">Brand · social</span></p>
-        <h3>Korean with Madie</h3>
-        <p><span class="ko">로고와 인스타그램 아이덴티티.</span><span class="en">Logo and Instagram identity.</span></p>
-      </div>
-    </article>
-  </div>
+  <article class="case raya">
+    <div class="wide"><img src="img/raya-logo.webp" width="1100" height="559" alt="Raya Style Beauty 금색 로고" data-en="Raya Style Beauty gold logo" loading="lazy"></div>
+    <div class="txt">
+      <p class="tag mono"><span class="ko">뷰티 살롱 브랜딩 · 우즈베키스탄</span><span class="en">Beauty salon branding · Uzbekistan</span></p>
+      <h3>Raya Style Beauty</h3>
+      <p class="lead"><span class="ko">네이비와 골드, 하나의 원형 엠블럼.</span><span class="en">Navy, gold and one round emblem.</span></p>
+      <p class="body"><span class="ko">로고, 간판, 인테리어를 함께 디자인했습니다. 엠블럼 하나가 외부 간판에서 거울과 벽면까지 이어져 그래픽과 공간이 같은 브랜드로 보입니다.</span><span class="en">I designed the logo, signage and interior together. One emblem runs from the shop front to the mirrors and walls, so graphics and space read as the same brand.</span></p>
+      <dl class="spec">
+        <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">로고 · 간판 · 인테리어</span><span class="en">Logo · signage · interior</span></dd></div>
+      </dl>
+    </div>
+    <div class="logo2"><img src="img/raya-facade.webp" width="1600" height="673" alt="Raya Style Beauty 살롱 외부 간판: 원형 엠블럼과 금색 글자" data-en="Raya Style Beauty salon front: round emblem and gold letters" loading="lazy"></div>
+    <div class="four">
+      <img src="img/raya-interior.webp" width="680" height="1212" alt="네이비 벽과 대리석 바닥의 살롱 실내" data-en="Salon interior with navy walls and a marble floor" loading="lazy">
+      <img src="img/raya-mirror.webp" width="596" height="1214" alt="로고가 들어간 조명 거울" data-en="Lit mirror with the logo" loading="lazy">
+      <img src="img/raya-marble.webp" width="678" height="1214" alt="대리석 벽면의 금색 엠블럼" data-en="Gold emblem on a marble wall" loading="lazy">
+      <img src="img/raya-sign.webp" width="900" height="818" alt="사각 돌출 간판 목업" data-en="Mock-up of a square projecting sign" loading="lazy">
+    </div>
+  </article>
+  <article class="card wide2">
+    <div class="pic"><img src="img/madie-brand.webp" width="960" height="720" alt="Korean with Madie 로고와 인스타그램 하이라이트 아이콘" data-en="Korean with Madie logo and Instagram highlight icons" loading="lazy"></div>
+    <div class="info">
+      <p class="mono"><span class="ko">브랜드 · SNS</span><span class="en">Brand · social</span></p>
+      <h3>Korean with Madie</h3>
+      <p><span class="ko">부채와 태극 문양을 넣은 로고, 인스타그램 하이라이트 아이콘과 프로필 비주얼을 디자인했습니다.</span><span class="en">A logo with a folding fan and a taegeuk symbol, plus Instagram highlight icons and profile visuals.</span></p>
+    </div>
+  </article>
   <div class="cards">
     <article class="card">
       <div class="pic"><div class="posters">
@@ -605,6 +645,65 @@ ul, ol { list-style: none; }
     </article>
   </div>
 
+
+  <div class="head small">
+    <h2><span class="ko">UI/UX 시안</span><span class="en">UI/UX design work</span></h2>
+    <p><span class="ko">이전에 Figma로 설계한 시안입니다. 일곱 개는 예시 데이터를 넣은 데모로 직접 눌러 볼 수 있습니다.</span><span class="en">Earlier Figma designs. Seven of them open as clickable demos with sample data.</span></p>
+  </div>
+  <div class="tiles">
+    <article class="tile link">
+      <div class="thumb app" style="--stage: #1d4634"><img src="img/daladan-home.webp" width="393" height="844" alt="Daladan 홈: 검색, 카테고리, 상품 카드" data-en="Daladan home: search, categories and product cards" loading="lazy"></div>
+      <h3>Daladan</h3>
+      <p class="mono"><span class="ko">농산물 직거래 · 모바일 앱</span><span class="en">Farm produce marketplace · Mobile app</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/daladan-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 16개 화면 ↗</span><span class="en">Demo · 16 screens ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb"><img src="img/travel-desktop.webp" width="1400" height="826" alt="Let's Travel 메인: 호텔 검색과 인기 여행지" data-en="Let's Travel home: hotel search and popular destinations" loading="lazy"></div>
+      <h3>Let's Travel</h3>
+      <p class="mono"><span class="ko">여행 예약 · 반응형 웹</span><span class="en">Travel booking · Responsive web</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/lets-travel-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 8개 페이지 ↗</span><span class="en">Demo · 8 pages ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb"><img src="img/oquv-markazi.webp" width="1400" height="817" alt="온라인 교육 플랫폼 메인 페이지" data-en="Online school home page" loading="lazy"></div>
+      <h3>Online O‘quv Markazi</h3>
+      <p class="mono"><span class="ko">온라인 교육 플랫폼 · 웹</span><span class="en">Online school platform · Web</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/oquv-markazi-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 27개 화면 ↗</span><span class="en">Demo · 27 screens ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb app" style="--stage: #cfc6ff"><img src="img/huquq.webp" width="590" height="1278" alt="Huquq Maktabi 홈: 강의, 용어 사전, 자료실 메뉴" data-en="Huquq Maktabi home: courses, glossary and library menu" loading="lazy"></div>
+      <h3>Huquq Maktabi</h3>
+      <p class="mono"><span class="ko">법률 교육 · 모바일 앱</span><span class="en">Legal education · Mobile app</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/huquq-maktabi-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 39개 화면 ↗</span><span class="en">Demo · 39 screens ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb"><img src="img/amal-it.webp" width="1008" height="588" alt="Amal IT 메인 페이지" data-en="Amal IT home page" loading="lazy"></div>
+      <h3>Amal IT</h3>
+      <p class="mono"><span class="ko">IT 기업 웹사이트</span><span class="en">IT company website</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/amal-it-web/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 8개 페이지 ↗</span><span class="en">Demo · 8 pages ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb app" style="--stage: #ffd9c2"><img src="img/cefr.webp" width="590" height="1278" alt="CEFR Center 홈: 시험 파트 선택과 규칙" data-en="CEFR Center home: test parts and rules" loading="lazy"></div>
+      <h3>CEFR Center</h3>
+      <p class="mono"><span class="ko">어학 시험 · 모바일 앱</span><span class="en">Language tests · Mobile app</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/cefr-center-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 21개 화면 ↗</span><span class="en">Demo · 21 screens ↗</span></a></p>
+    </article>
+    <article class="tile link">
+      <div class="thumb app" style="--stage: #bfe2f8"><img src="img/kitchen.webp" width="393" height="844" alt="Kitchen App 메뉴 구성 화면: 요리 사진, 칼로리, 가격" data-en="Kitchen App meal builder: dish photo, calories and prices" loading="lazy"></div>
+      <h3>Kitchen App</h3>
+      <p class="mono"><span class="ko">음식 주문 · 모바일 앱</span><span class="en">Food ordering · Mobile app</span></p>
+      <p class="go"><a href="https://shakhzodmir.github.io/PROJECT/kitchen-app/index.html" target="_blank" rel="noopener"><span class="ko">데모 · 19개 화면 ↗</span><span class="en">Demo · 19 screens ↗</span></a></p>
+    </article>
+    <article class="tile">
+      <div class="thumb"><img src="img/woman-wear.webp" width="1400" height="817" alt="Woman Wear Shop 랜딩 페이지 화면 모음" data-en="Woman Wear Shop landing page screens" loading="lazy"></div>
+      <h3>Woman Wear Shop</h3>
+      <p class="mono"><span class="ko">여성 의류 쇼핑몰 · 웹</span><span class="en">Women’s clothing store · Web</span></p>
+    </article>
+    <article class="tile">
+      <div class="thumb"><img src="img/synexor.webp" width="1048" height="611" alt="SYNEXOR 랜딩 페이지의 메인과 서비스 화면" data-en="SYNEXOR landing: home and services screens" loading="lazy"></div>
+      <h3>SYNEXOR</h3>
+      <p class="mono"><span class="ko">IT 기업 랜딩 페이지 · 콘셉트</span><span class="en">IT company landing page · Concept</span></p>
+    </article>
+  </div>
 
   <div class="head" id="how">
     <h2><span class="ko">일하는 방식</span><span class="en">How I work</span></h2>
@@ -646,43 +745,6 @@ ul, ol { list-style: none; }
       <ul class="chips"><li>Firebase</li><li>Supabase</li><li>Cloudflare</li><li>GitHub Actions</li><li>Google Play</li></ul>
     </article>
   </div>
-
-  <div class="head" id="about">
-    <h2><span class="ko">저를 소개합니다</span><span class="en">About me</span></h2>
-  </div>
-  <section class="about">
-    <div>
-      <div class="me">
-        <img src="img/portrait.webp" width="245" height="326" alt="미랄리에브 샤흐저드의 사진" data-en="Portrait of Miraliev Shakhzod" loading="lazy">
-        <div class="bio">
-          <p class="first"><span class="ko">우즈베키스탄 타슈켄트에서 왔습니다. 타슈켄트 한국교육원에서 3년 동안 한국어를 배웠고, 2019년 경남대학교에 장학생으로 입학하면서 한국 생활을 시작했습니다.</span><span class="en">I come from Tashkent, Uzbekistan. After three years of Korean at the Korean Education Center there, I came to Korea in 2019 as a scholarship student at Kyungnam University.</span></p>
-          <p><span class="ko">학부에서는 항공서비스를 전공했고, 인하대학교 대학원에서 디자인융합 석사 학위를 받았습니다. 석사 논문에서는 버스 정류장의 공공 정보 화면을 연구했습니다. 지금은 ㈜에이아이지페이먼츠 개발팀에서 결제 서비스의 UI를 디자인하고 프론트엔드를 구현합니다. 새로운 도구를 빨리 익히고, 디테일을 끝까지 다듬습니다.</span><span class="en">I majored in aviation service, then earned an MFA in Design Convergence at Inha University with a thesis on public information screens for bus stops. Now I design the UI and build the frontend of payment services on the dev team at <span class="nb">AI G-Payments</span>. I pick up new tools quickly and keep working on details until they are finished.</span></p>
-          <p><span class="ko">한국 이름은 이로운입니다. 늘 다른 사람을 먼저 생각하고 돕는다는 친구들의 말에서 나온 이름입니다.</span><span class="en">My Korean name is <span lang="ko">이로운</span>. It comes from what friends say about me: that I always think of others first and help.</span></p>
-        </div>
-      </div>
-      <dl class="tongues">
-        <div><dt><span class="ko">우즈베크어</span><span class="en">Uzbek</span></dt><dd><span class="ko">모국어</span><span class="en">Native</span></dd></div>
-        <div><dt><span class="ko">러시아어</span><span class="en">Russian</span></dt><dd><span class="ko">모국어</span><span class="en">Native</span></dd></div>
-        <div><dt><span class="ko">한국어</span><span class="en">Korean</span></dt><dd><span class="ko">TOPIK 4급</span><span class="en">TOPIK 4</span></dd></div>
-        <div><dt><span class="ko">영어</span><span class="en">English</span></dt><dd><span class="ko">비즈니스 회화</span><span class="en">Business conversation</span></dd></div>
-      </dl>
-      <div class="cta">
-        <a class="btn fill" href="resume.html"><span class="ko">이력서 보기</span><span class="en">Open resume</span></a>
-        <a class="btn ko" href="resume/Resume_Shakhzod_KO.pdf" download>PDF 다운로드 (한국어)</a>
-        <a class="btn en" href="resume/Resume_Shakhzod_EN.pdf" download>Download PDF (English)</a>
-      </div>
-    </div>
-    <div>
-    <h3><span class="ko">경력과 학력</span><span class="en">Work and study</span></h3>
-    <ul class="time">
-      <li><span class="mono">2026.04 – <span class="ko">현재</span><span class="en">present</span></span><div><b><span class="ko">㈜에이아이지페이먼츠 · 개발팀 대리</span><span class="en">AI G-Payments · Assistant Manager, Dev Team</span></b><span class="sub"><span class="ko">QR 주문·결제 서비스 지페, 지페스토어, GPAY 정산의 UI 디자인과 프론트엔드</span><span class="en">UI design and frontend for the QR ordering and payment service <span lang="ko">지페</span>, <span lang="ko">지페스토어</span> and GPAY settlement</span></span></div></li>
-      <li><span class="mono">2025 – <span class="ko">현재</span><span class="en">present</span></span><div><b><span class="ko">프리랜서 · 개인 프로젝트</span><span class="en">Freelance · own projects</span></b><span class="sub"><span class="ko">웹사이트와 랜딩 페이지, 로고와 브랜딩</span><span class="en">Websites and landing pages, logos and branding</span></span></div></li>
-      <li><span class="mono">2024.03 – 2026.02</span><div><b><span class="ko">인하대학교 대학원 · 디자인융합 석사 (MFA)</span><span class="en">Inha University · MFA, Design Convergence</span></b><span class="sub"><span class="ko">논문: 스마트 도시 대중교통을 위한 통합 멀티모달 공공 정보 인터페이스 디자인 연구</span><span class="en">Thesis: A Study on the Design of an Integrated Multimodal Public Information Interface for Smart Urban Transit System</span></span></div></li>
-      <li><span class="mono">2025</span><div><b><span class="ko">하비씨다 (Habsida)</span><span class="en">Habsida</span></b><span class="sub"><span class="ko">온라인 UI/UX 디자인 실무 과정 6개월 수료</span><span class="en">Six-month practical UI/UX design course, online, completed</span></span></div></li>
-      <li><span class="mono">2019.03 – 2023.02</span><div><b><span class="ko">경남대학교 · 학사</span><span class="en">Kyungnam University · BA</span></b><span class="sub"><span class="ko">관광학부 항공서비스전공</span><span class="en">Tourism, aviation service major</span></span></div></li>
-    </ul>
-    </div>
-  </section>
 
 </main>
 
