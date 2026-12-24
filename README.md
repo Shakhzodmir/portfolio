@@ -19,6 +19,8 @@ After editing `resume.html`, rebuild the PDFs with Chrome and Node.js 22 install
 node tools/make-pdf.mjs
 ```
 
+Fonts: Bricolage Grotesque, Pretendard and Paperlogy (`fonts/`), all under the SIL Open Font License.
+
 ## Rights
 
 © Miraliev Shakhzod. All rights reserved. Product names and logos belong to their owners.

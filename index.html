@@ -20,8 +20,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b11'/%3E%3Cpath d='M39 22c-2-5-6-7-11-7-7 0-12 4-12 9 0 12 23 6 23 17 0 5-5 9-12 9-6 0-11-3-13-8' fill='none' stroke='%23f3f1ec' stroke-width='8'/%3E%3Ccircle cx='51' cy='46' r='6' fill='%239d7bff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+@font-face { font-family: Paperlogy; font-weight: 700; font-display: swap; src: url(fonts/Paperlogy-7Bold.woff2) format("woff2"); }
+@font-face { font-family: Paperlogy; font-weight: 800; font-display: swap; src: url(fonts/Paperlogy-8ExtraBold.woff2) format("woff2"); }
 /* Layout: an ink ground with one violet accent (the dot of SHAKH.); every case is a
    full-width panel painted in that product's own colours, annotated like a design hand-off. */
 :root {
@@ -30,17 +33,18 @@
   --madie-bg: #fbe7e4; --madie-fg: #55232d; --madie-ac: #a93b4f;
   --aion-bg: #2b1f7a; --aion-bg2: #2355b4; --aion-fg: #f4f2ff; --aion-ac: #ffd166;
   --glow-bg: #e7dcff; --glow-fg: #3d2385; --glow-ac: #b0206c;
-  --odim-bg: #16132e; --odim-fg: #eeecff; --odim-ac: #36c48f;
+  --odim-bg: #e6efff; --odim-fg: #12224a; --odim-ac: #1f56c4;
   --gap-bg: #e6f3f1; --gap-fg: #0f4a52; --gap-ac: #0f7480;
   --gp-bg: #0a2a6a; --gp-bg2: #2343a0; --gp-fg: #f1f5ff; --gp-ac: #b3d0ff;
   --key-bg: #f6e6e0; --key-fg: #5b3a36; --key-ac: #83601a;
-  --display: "Bricolage Grotesque", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Consolas, monospace;
+  --display: "Bricolage Grotesque", Paperlogy, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 img { max-width: 100%; height: auto; }
 html { scroll-behavior: smooth; }
+.case { scroll-margin-top: 20px; }
 body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
@@ -52,7 +56,8 @@ ul, ol { list-style: none; }
 .page[data-lang="ko"] .en, .page[data-lang="en"] .ko { display: none; }
 main:focus { outline: 0; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.mono { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.page[data-lang="en"] .mono, .ruler.mono { letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
 
 /* nav */
 .nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
@@ -71,8 +76,8 @@ main:focus { outline: 0; }
 .ruler { display: flex; align-items: center; gap: 12px; color: var(--violet); margin-top: 26px; }
 .ruler::before, .ruler::after { content: ""; height: 9px; border-left: 1px solid var(--violet); }
 .ruler span { white-space: nowrap; }
-.ruler b { flex: 1; height: 1px; background: var(--violet); opacity: .55; min-width: 12px; }
-.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 52px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; margin-top: 34px; }
+.ruler b { flex: 1; height: 0; border-top: 1px solid var(--violet); opacity: .6; min-width: 12px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 52px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; margin-top: 34px; }
 .nb { white-space: nowrap; }
 .hero .say > p { color: var(--mute); max-width: 54ch; margin-top: 16px; }
 .pose { position: relative; aspect-ratio: 460 / 560; }
@@ -80,11 +85,16 @@ main:focus { outline: 0; }
 .arch { position: absolute; left: 17%; right: 17%; bottom: 5%; top: 13%; }
 .arch::before { content: ""; position: absolute; inset: 5% -9% -5%; border-radius: 50% 50% 32px 32px / 37% 37% 32px 32px; background: linear-gradient(170deg, var(--violet), #5b34d6); }
 .arch img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; border-radius: 50% 50% 24px 24px / 33% 33% 24px 24px; }
-.st { position: absolute; display: block; border-radius: 20px; border: 4px solid #fff; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
-.s1 { width: 23%; left: 1%; top: 58%; rotate: -10deg; }
-.s2 { width: 21%; right: 1%; top: 24%; rotate: 9deg; border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
-.s3 { width: 26%; right: 0; bottom: 3%; rotate: -6deg; }
-.s4 { width: 28%; left: 3%; bottom: 0; rotate: 6deg; }
+.pose { --mx: 0; --my: 0; }
+.st { position: absolute; display: block; border-radius: 20px; border: 4px solid #fff; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.45); overflow: hidden; translate: calc(var(--mx) * var(--d) * 1px) calc(var(--my) * var(--d) * 1px); transition: translate .5s cubic-bezier(.2,.7,.2,1), scale .25s; z-index: 1; }
+.st img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st:hover { scale: 1.12; z-index: 2; }
+.s1 { width: 23%; left: 1%; top: 56%; rotate: -10deg; --d: 16; }
+.s2 { width: 21%; right: 0; top: 21%; rotate: 9deg; border-radius: 50%; aspect-ratio: 1; --d: -12; }
+.s3 { width: 21%; right: -2%; top: 48%; rotate: 8deg; --d: 20; }
+.s4 { width: 26%; right: 1%; bottom: 1%; rotate: -6deg; --d: -14; }
+.s5 { width: 28%; left: 3%; bottom: 0; rotate: 6deg; --d: -18; }
+.word span, .word i { display: inline-block; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); transition: transform .15s, background .15s; }
 .btn:hover { transform: translateY(-2px); }
@@ -100,7 +110,7 @@ main:focus { outline: 0; }
 
 /* section heads */
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-block: 84px 26px; }
-.head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.02em; line-height: 1.1; }
+.head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.02em; line-height: 1.1; }
 .head p { color: var(--mute); max-width: 46ch; }
 .reel + .head { padding-top: 64px; }
 .head.small h2 { font-size: clamp(26px, 3vw, 34px); }
@@ -113,7 +123,7 @@ main:focus { outline: 0; }
 .case .body { margin-top: 12px; opacity: .9; max-width: 54ch; }
 .spec { margin-top: 26px; border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); }
 .spec div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); font-size: 14px; }
-.spec dt { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .88; padding-top: 3px; }
+.spec dt { font-weight: 600; font-size: 13px; opacity: .75; padding-top: 1px; }
 .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .links a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 999px; background: var(--fg); color: var(--bg); transition: transform .15s; }
 .links a + a { background: none; color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); }
@@ -132,16 +142,11 @@ main:focus { outline: 0; }
 .expo figcaption { color: var(--ac); margin-top: 14px; }
 .screen { border-radius: 12px; overflow: hidden; border: 4px solid color-mix(in srgb, var(--fg) 88%, transparent); box-shadow: 0 18px 40px rgba(0,0,0,.22); }
 .screen img { display: block; width: 100%; }
-.pair .vis .phone { border-width: 4px; border-radius: clamp(12px, 1.6vw, 20px); }
 .madie { --bg: var(--madie-bg); --fg: var(--madie-fg); --ac: var(--madie-ac); }
 .aion { --bg: var(--aion-bg); --fg: var(--aion-fg); --ac: var(--aion-ac); background: linear-gradient(135deg, var(--aion-bg) 30%, var(--aion-bg2)); }
 .glow { --bg: var(--glow-bg); --fg: var(--glow-fg); --ac: var(--glow-ac); }
-.odim { --bg: var(--odim-bg); --fg: var(--odim-fg); --ac: var(--odim-ac); border: 1px solid var(--line); }
+.odim { --bg: var(--odim-bg); --fg: var(--odim-fg); --ac: var(--odim-ac); background: radial-gradient(90% 70% at 70% 100%, #5fe0b5, transparent), linear-gradient(170deg, #eef4ff 20%, #8fb4ff); }
 .gap { --bg: var(--gap-bg); --fg: var(--gap-fg); --ac: var(--gap-ac); }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.pair .case { grid-template-columns: 1fr; margin-bottom: 0; align-content: start; }
-.pair .case > :last-child { align-self: center; }
-.pair .case h3 { font-size: clamp(30px, 3.4vw, 44px); }
 /* small cards: .mini is text only, .card has a picture */
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
 .mini { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
@@ -177,6 +182,9 @@ main:focus { outline: 0; }
 .txt.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
 .case.show h3 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.045em; }
 .case.show .lead { font-size: clamp(18px, 2vw, 25px); margin-top: 22px; }
+.desk { position: relative; padding-bottom: 5%; }
+.desk .shot { width: 86%; border-radius: 18px 18px 0 0; margin-bottom: -6%; border: 0; box-shadow: 0 30px 70px rgba(18,34,74,.35); }
+.desk .phone { position: absolute; right: 0; top: 13%; width: 23.5%; max-width: none; border: 7px solid #0b1626; border-radius: clamp(18px, 3vw, 38px); box-shadow: 0 30px 60px rgba(18,34,74,.4); }
 .stage { height: min(45vw, 560px); gap: clamp(12px, 2.6vw, 34px); padding-top: 8px; }
 .glow .stage { height: min(38vw, 480px); }
 .stage .phone { flex: 0 0 27%; max-width: 310px; border-width: 7px; border-radius: clamp(20px, 3vw, 40px); box-shadow: 0 30px 60px rgba(0,0,0,.28); }
@@ -219,7 +227,7 @@ main:focus { outline: 0; }
 .thumb.app { padding-top: 20px; }
 .thumb.app img { width: 40%; height: auto; margin-inline: auto; border-radius: 14px 14px 0 0; border: 3px solid #14141c; border-bottom: 0; }
 .tile h3 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.2; margin-top: 12px; }
-.tile .mono { color: var(--mute); letter-spacing: .02em; text-transform: none; margin-top: 3px; }
+.page .tile .mono { color: var(--mute); letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 13.5px; margin-top: 3px; }
 .tile .go { font-weight: 600; font-size: 13.5px; margin-top: 4px; }
 .tile .go a { color: var(--violet); text-decoration: none; }
 .tile .go a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
@@ -228,15 +236,44 @@ main:focus { outline: 0; }
 .tile .thumb { transition: transform .15s, border-color .15s; }
 .tile.link:hover .thumb { transform: translateY(-3px); border-color: var(--violet); }
 
-/* movement: only transforms, so nothing is hidden where it is not supported */
+/* movement. Everything is visible without it: it only runs when the visitor allows motion */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes float { 50% { translate: 0 -9px; } }
-  .st { animation: float 6s ease-in-out infinite; }
-  .s2, .s4 { animation-delay: -3s; }
+  @keyframes up { from { transform: translateY(70%) rotate(7deg); opacity: 0; } }
+  @keyframes dot { 0% { transform: translateY(-420%) scale(.7); opacity: 0; } 55% { transform: none; opacity: 1; } 72% { transform: translateY(-38%) scale(.96, 1.06); } 86% { transform: scale(1.14, .84); } }
+  @keyframes line { from { transform: scaleX(0); } }
+  @keyframes soft { from { transform: translateY(26px); opacity: 0; } }
+  @keyframes grow { from { clip-path: inset(100% -20% -10% -20%); } to { clip-path: inset(-20% -20% -10% -20%); } }
+  @keyframes pop { 0% { scale: 0; } 65% { scale: 1.16; } 100% { scale: 1; } }
+  @keyframes bob { 50% { transform: translateY(-9%) rotate(3deg); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sway { 50% { transform: rotate(9deg) translateY(-6px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes blink { 50% { opacity: .25; } }
+  @keyframes breathe { 50% { transform: translateY(-1.4%) scale(1.015); } }
+  .word span { animation: up .8s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 70ms) backwards; transform-origin: 0 100%; }
+  .word i { animation: dot 1.1s cubic-bezier(.4,0,.5,1) .5s backwards; transform-origin: 50% 85%; }
+  .ruler b { animation: line .9s cubic-bezier(.2,.8,.2,1) .5s backwards; }
+  .hero h1, .hero .say > p, .hero .cta { animation: soft .8s cubic-bezier(.2,.8,.2,1) .45s backwards; }
+  .hero .say > p { animation-delay: .57s; } .hero .cta { animation-delay: .69s; }
+  .arch { animation: grow 1.1s cubic-bezier(.2,.8,.2,1) .15s backwards; }
+  .arch::before { animation: breathe 7s ease-in-out 1.4s infinite; transform-origin: 50% 100%; }
+  .st { animation: pop .6s cubic-bezier(.3,.7,.3,1) calc(.8s + var(--i) * 120ms) backwards, bob 5s ease-in-out calc(var(--i) * -1.1s) infinite; }
+  .st:hover { animation-play-state: running, paused; }
+  .doodle path { stroke-dasharray: 1; animation: draw 1.4s ease-out .9s backwards; transform-box: fill-box; transform-origin: 50% 50%; }
+  .doodle .d1 { animation: draw 1.6s ease-out .9s backwards, spin 26s linear 2.6s infinite; }
+  .doodle .d2 { animation: draw 1.2s ease-out 1.1s backwards, sway 4s ease-in-out 2.4s infinite; }
+  .doodle .d3 { animation: draw 1.4s ease-out 1.2s backwards, sway 5s ease-in-out 2.7s infinite; transform-origin: 50% 100%; }
+  .doodle .d4 { animation: draw .6s ease-out 1.6s backwards, blink 1.8s ease-in-out 2.4s infinite; }
   @supports (animation-timeline: view()) {
     @keyframes rise { from { transform: translateY(90px); } to { transform: none; } }
-    .stage .phone { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes slide { from { transform: translateY(44px); } to { transform: none; } }
+    @keyframes settle { from { transform: translateY(14px) rotate(1.5deg); } to { transform: none; } }
+    @keyframes drift { from { transform: translateY(24px); } to { transform: translateY(-24px); } }
+    .stage .phone, .desk .phone { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     .stage .phone:nth-child(2) { animation-range: entry 0% cover 28%; }
+    .head h2 { transform-origin: 0 100%; animation: settle ease-out both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .four img:nth-child(even), .row.c .shot:nth-child(2) { animation: drift linear both; animation-timeline: view(); }
+    @media (min-width: 561px) { .tile, .kiosks .screen { animation: slide ease-out both; animation-timeline: view(); animation-range: entry 0% entry 80%; } }
   }
 }
 
@@ -285,7 +322,7 @@ main:focus { outline: 0; }
 
 @media (max-width: 1000px) { .aion { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
-  .hero, .case, .aion, .about, .pair { grid-template-columns: minmax(0, 1fr); }
+  .hero, .case, .aion, .about { grid-template-columns: minmax(0, 1fr); }
   .word { font-size: clamp(84px, 27vw, 240px); }
   .pose { width: min(100%, 420px); margin-inline: auto; }
   .facts { grid-template-columns: 1fr 1fr; }
@@ -308,6 +345,8 @@ main:focus { outline: 0; }
   .kiosks { grid-template-columns: repeat(3, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .kiosks .screen { scroll-snap-align: start; }
   .stage .phone { flex-basis: 56%; }
+  .desk .shot { width: 100%; margin-bottom: 0; border-radius: 12px; }
+  .desk .phone { position: static; width: 56%; margin: -34px auto -16%; border-width: 5px; }
   .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px; }
   .posters .wide { grid-column: 1 / -1; }
   .expo ul, .four { grid-template-columns: 1fr 1fr; }
@@ -329,7 +368,7 @@ main:focus { outline: 0; }
   .reel { grid-template-columns: repeat(3, 1fr); margin-top: 60px; }
   .reel img:nth-child(n+4) { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .links a, .tile .thumb { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .links a, .tile .thumb, .st { transition: none; } }
 </style>
 </head>
 <body>
@@ -353,7 +392,7 @@ main:focus { outline: 0; }
 
   <section class="hero" id="top">
     <div class="say">
-      <div class="word" role="img" aria-label="SHAKH.">SHAKH<i>.</i></div>
+      <div class="word" role="img" aria-label="SHAKH."><span style="--i:0">S</span><span style="--i:1">H</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">H</span><i>.</i></div>
       <div class="ruler mono"><span>Product Designer</span><b></b><span>×</span><b></b><span>Frontend Developer</span></div>
       <h1><span class="ko">디자인하고 <span class="nb">직접 만들어 출시합니다.</span></span><span class="en"><span class="nb">I design it,</span> <span class="nb">build it, and ship it.</span></span></h1>
       <p><span class="ko">UI/UX 디자인부터 프론트엔드 구현, 스토어 출시, 서버 설정까지 직접 합니다. 시안에서 끝내지 않고 실제로 동작하는 제품으로 완성합니다.</span><span class="en">I take a product from UI/UX design through frontend code to store release and server setup, so the work ends as a running product, not a mock-up.</span></p>
@@ -364,23 +403,22 @@ main:focus { outline: 0; }
     </div>
     <div class="pose">
       <svg class="doodle" viewBox="0 0 460 560" fill="none" stroke="#9d7bff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M62 86c-26-6-34-36-8-46 30-12 62 10 54 36-8 28-56 34-76 10M58 68c-8-10 6-20 18-14 12 8 2 22-10 20"/>
-        <path d="M386 40l7 17 18 1-14 12 5 18-16-10-15 10 4-18-14-12 18-1z"/>
-        <path d="M28 214c-14-16 4-32 14-16 8-18 30-4 16 14l-14 18zM44 230c-6 20 12 30 2 52"/>
-        <path d="M414 178c-16-8-34 8-28 26 6 16 30 20 40 4 8-14 2-26-12-30zM378 206c-18 12-14 20 8 12 24-8 54-30 60-42 4-10-8-8-22-2"/>
-        <path d="M428 330c10 16-14 22-6 38s16 14 8 32M418 392l12 10 10-14"/>
-        <path d="M200 14l4 16M226 8l-3 16M250 16l-10 13"/>
+        <path pathLength="1" class="d1" d="M62 86c-26-6-34-36-8-46 30-12 62 10 54 36-8 28-56 34-76 10M58 68c-8-10 6-20 18-14 12 8 2 22-10 20"/>
+        <path pathLength="1" class="d2" d="M386 40l7 17 18 1-14 12 5 18-16-10-15 10 4-18-14-12 18-1z"/>
+        <path pathLength="1" class="d3" d="M44 230l14-18c14-18-8-32-16-14-10-16-28 0-14 16zc-6 20 12 30 2 52"/>
+        <path pathLength="1" class="d4" d="M200 14l4 16M226 8l-3 16M250 16l-10 13"/>
       </svg>
       <div class="arch"><img src="img/portrait-cap.webp" width="616" height="784" alt="파란 모자를 쓴 미랄리에브 샤흐저드" data-en="Miraliev Shakhzod in a blue cap"></div>
-      <img class="st s1" src="img/st-bit.webp" width="190" height="190" alt="">
-      <img class="st s2" src="img/st-raya.webp" width="260" height="273" alt="">
-      <img class="st s3" src="img/st-keylin.webp" width="260" height="210" alt="">
-      <img class="st s4" src="img/st-madie.webp" width="260" height="155" alt="">
+      <a class="st s1" href="#glow" style="--i:1"><img src="img/st-bit.webp" width="190" height="190" alt="GLOW 보기" data-en="See GLOW"></a>
+      <a class="st s2" href="#raya" style="--i:2"><img src="img/st-raya.webp" width="260" height="273" alt="Raya Style Beauty 보기" data-en="See Raya Style Beauty"></a>
+      <a class="st s3" href="#odim" style="--i:3"><img src="img/st-odim.webp" width="260" height="260" alt="Odim 보기" data-en="See Odim"></a>
+      <a class="st s4" href="#keylin" style="--i:4"><img src="img/st-keylin.webp" width="260" height="210" alt="KEYLIN 보기" data-en="See KEYLIN"></a>
+      <a class="st s5" href="#madie" style="--i:5"><img src="img/st-madie.webp" width="260" height="155" alt="Korean with Madie 보기" data-en="See Korean with Madie"></a>
     </div>
   </section>
     <ul class="facts">
-      <li><strong>3,000+</strong><span><span class="ko">Korean with Madie 사용자</span><span class="en">people use Korean with Madie</span></span></li>
-      <li><strong>440</strong><span><span class="ko">GLOW 게임 레벨</span><span class="en">levels in GLOW</span></span></li>
+      <li><strong><span data-n="3000">3,000</span>+</strong><span><span class="ko">Korean with Madie 사용자</span><span class="en">people use Korean with Madie</span></span></li>
+      <li><strong><span data-n="440">440</span></strong><span><span class="ko">GLOW 게임 레벨</span><span class="en">levels in GLOW</span></span></li>
       <li><strong>MFA</strong><span><span class="ko">인하대학교 디자인융합 석사</span><span class="en">Design Convergence, Inha University</span></span></li>
       <li><strong>4<span class="ko">개 언어</span></strong><span><span class="ko">한국어, 영어, 러시아어, 우즈베크어</span><span class="en">languages: Korean, English, Russian, Uzbek</span></span></li>
     </ul>
@@ -424,9 +462,9 @@ main:focus { outline: 0; }
   <div class="reel" aria-hidden="true">
     <img src="img/madie-home.webp" width="560" height="1212" alt="">
     <img src="img/glow-board-en.webp" width="540" height="960" alt="">
-    <img src="img/aion-transit.webp" width="759" height="1350" alt="">
+    <img src="img/odim-phone.webp" width="555" height="1189" alt="">
     <img src="img/glow-concert-en.webp" width="540" height="960" alt="">
-    <img src="img/madie-lessons.webp" width="560" height="1212" alt="">
+    <img src="img/aion-transit.webp" width="759" height="1350" alt="">
   </div>
 
   <div class="head" id="work">
@@ -455,7 +493,7 @@ main:focus { outline: 0; }
     <p><span class="ko">모두 지금 바로 사용해 볼 수 있습니다. 앱 화면은 모두 실제 화면입니다.</span><span class="en">All of these are live and open to try. The app screens are real.</span></p>
   </div>
 
-  <article class="case show madie">
+  <article class="case show madie" id="madie">
     <div class="txt two">
       <div>
       <p class="tag mono"><span class="ko">한국어 학습 플랫폼 · 웹 + 안드로이드</span><span class="en">Korean learning platform · Web + Android</span></p>
@@ -479,6 +517,28 @@ main:focus { outline: 0; }
       <div class="phone"><img src="img/madie-home.webp" width="560" height="1212" alt="Korean with Madie 홈 화면: 인사말, 오늘의 목표, 집중 타이머" data-en="Korean with Madie: home screen with greeting, daily goal and focus timer" loading="lazy"></div>
       <div class="phone"><img src="img/madie-lessons.webp" width="560" height="1212" alt="Korean with Madie 레슨 목록: AI 수업, TOPIK 준비, 읽기" data-en="Korean with Madie: lesson map with AI lesson, TOPIK prep and reading" loading="lazy"></div>
       <div class="phone"><img src="img/madie-lesson.webp" width="560" height="1212" alt="Korean with Madie 첫 한글 레슨" data-en="Korean with Madie: first Hangul lesson" loading="lazy"></div>
+    </div>
+  </article>
+
+  <article class="case show odim" id="odim">
+    <div class="txt two">
+      <div>
+      <p class="tag mono"><span class="ko">재활 운동 앱 · 웹 + 안드로이드</span><span class="en">Rehabilitation app · Web + Android</span></p>
+      <h3>Odim</h3>
+      <p class="lead"><span class="ko">휴대폰 카메라가 반복 횟수를 세고 잘못된 동작을 찾아냅니다.</span><span class="en">The phone camera counts reps and catches mistakes.</span></p>
+      </div>
+      <div>
+      <p class="body"><span class="ko">환자, 정형외과 의사, 재활 전문가가 각자의 화면에서 같은 치료 과정을 함께 확인합니다. 의사는 각도를 보고 운동 프로그램을 조정하며, 전체 영상은 휴대폰에만 남습니다. 운동 51개 중 48개는 카메라가 직접 분석합니다. 우즈베크어, 러시아어, 영어를 지원합니다.</span><span class="en">Patients, orthopaedic doctors and rehab specialists follow the same treatment from their own screens. The doctor sees the angles and adjusts the programme; the full video stays on the phone. The camera analyses 48 of the 51 exercises by itself. Uzbek, Russian and English.</span></p>
+      <dl class="spec">
+        <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">개발 · UI/UX · 디자인 시스템</span><span class="en">Development · UI/UX · design system</span></dd></div>
+        <div><dt><span class="ko">스택</span><span class="en">Stack</span></dt><dd>React · TanStack Start · Tailwind CSS · Supabase · MediaPipe</dd></div>
+      </dl>
+      <div class="links"><a href="https://odim.life/" target="_blank" rel="noopener">odim.life ↗</a></div>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="shot"><img src="img/odim-home.webp" width="1900" height="1029" alt="Odim 웹사이트 첫 화면: 밴드 운동을 하는 사람과 관절을 잇는 동작 표시선" data-en="Odim website: a man exercising with a band, joints connected by the motion overlay" loading="lazy"></div>
+      <div class="phone"><img src="img/odim-phone.webp" width="555" height="1189" alt="Odim 운동 화면: 앉았다 일어서기 5회 중 4회, 무릎 각도 152도" data-en="Odim exercise screen: sit to stand, 4 of 5 reps, knee angle 152 degrees" loading="lazy"></div>
     </div>
   </article>
 
@@ -515,7 +575,7 @@ main:focus { outline: 0; }
     </figure>
   </article>
 
-  <article class="case show glow">
+  <article class="case show glow" id="glow">
     <div class="txt two">
       <div>
       <p class="tag mono"><span class="ko">음악 3매치 퍼즐 게임 · 웹</span><span class="en">Musical match-3 game · Web</span></p>
@@ -541,45 +601,29 @@ main:focus { outline: 0; }
     </div>
   </article>
 
-  <div class="pair">
-    <article class="case odim">
-      <div class="txt">
-        <p class="tag mono"><span class="ko">재활 운동 앱 · 웹 + 안드로이드</span><span class="en">Rehabilitation app · Web + Android</span></p>
-        <h3>Odim</h3>
-        <p class="lead"><span class="ko">휴대폰 카메라가 반복 횟수를 세고 잘못된 동작을 찾아냅니다.</span><span class="en">The phone camera counts reps and catches mistakes.</span></p>
-        <p class="body"><span class="ko">환자, 정형외과 의사, 재활 전문가가 각자의 화면에서 같은 치료 과정을 함께 확인합니다. 의사는 각도를 보고 운동 프로그램을 조정하며, 전체 영상은 휴대폰에만 남습니다. 우즈베크어(라틴·키릴), 러시아어, 영어를 지원합니다.</span><span class="en">Patients, orthopaedic doctors and rehab specialists follow the same treatment from their own screens. The doctor sees the angles and adjusts the programme; the full video stays on the phone. Uzbek (Latin and Cyrillic), Russian and English.</span></p>
-        <dl class="spec">
-          <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">개발 · UI/UX · 디자인 시스템</span><span class="en">Development · UI/UX · design system</span></dd></div>
-          <div><dt><span class="ko">스택</span><span class="en">Stack</span></dt><dd>React · TanStack Start · Tailwind CSS · Supabase · MediaPipe</dd></div>
-        </dl>
-        <div class="links"><a href="https://posetrack.pages.dev" target="_blank" rel="noopener"><span class="ko">사이트 열기 ↗</span><span class="en">Open the site ↗</span></a></div>
-      </div>
-      <div class="shot"><a href="https://posetrack.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/odim-desk.webp" width="1440" height="900" alt="" loading="lazy"></a></div>
-    </article>
-    <article class="case gap">
-      <div class="txt">
-        <p class="tag mono"><span class="ko">보완대체 의사소통(AAC) 앱 · PWA</span><span class="en">AAC communication app · PWA</span></p>
-        <h3>Gapimiz</h3>
-        <p class="lead"><span class="ko">말하기가 어려운 아이와 어른이 그림 카드로 대화합니다.</span><span class="en">Children and adults with speech difficulties talk through picture cards.</span></p>
-        <p class="body"><span class="ko">자폐가 있거나 말하기가 어려운 사용자를 위해 화면 자극을 줄였습니다. 깜빡임, 점수, 벌점이 없고 데이터는 기기에만 남습니다. 우즈베크어와 러시아어 음성을 지원하며, 설치 후에는 인터넷 없이도 동작합니다.</span><span class="en">Designed to stay calm for people with autism or speech difficulties: nothing flashes, there are no scores or penalties, and data stays on the device. Uzbek and Russian voice. Works offline once installed.</span></p>
-        <dl class="spec">
-          <div><dt><span class="ko">스택</span><span class="en">Stack</span></dt><dd>React 19 · TypeScript · Vite · Dexie · PWA · Playwright</dd></div>
-        </dl>
-        <div class="links"><a href="https://shakhzodmir.github.io/g/" target="_blank" rel="noopener"><span class="ko">앱 열기 ↗</span><span class="en">Open the app ↗</span></a></div>
-      </div>
-      <div class="vis">
-        <div class="phone"><img src="img/gapimiz-home.webp" width="390" height="844" alt="Gapimiz 홈: 말하기, 나의 하루, 놀이, 준비 운동 메뉴" data-en="Gapimiz home: talk, my day, games and warm-up" loading="lazy"></div>
-        <div class="phone"><img src="img/gapimiz-board.webp" width="390" height="844" alt="Gapimiz 말하기 화면: 자주 쓰는 단어 그림 카드판" data-en="Gapimiz talk screen: board of picture cards with core words" loading="lazy"></div>
-        <div class="phone"><img src="img/gapimiz-day.webp" width="390" height="844" alt="Gapimiz 나의 하루: 그림으로 보는 일과" data-en="Gapimiz my day: a schedule in pictures" loading="lazy"></div>
-      </div>
-    </article>
-  </div>
+  <article class="case gap">
+    <div class="txt">
+      <p class="tag mono"><span class="ko">보완대체 의사소통(AAC) 앱 · PWA</span><span class="en">AAC communication app · PWA</span></p>
+      <h3>Gapimiz</h3>
+      <p class="lead"><span class="ko">말하기가 어려운 아이와 어른이 그림 카드로 대화합니다.</span><span class="en">Children and adults with speech difficulties talk through picture cards.</span></p>
+      <p class="body"><span class="ko">자폐가 있거나 말하기가 어려운 사용자를 위해 화면 자극을 줄였습니다. 깜빡임, 점수, 벌점이 없고 데이터는 기기에만 남습니다. 우즈베크어와 러시아어 음성을 지원하며, 설치 후에는 인터넷 없이도 동작합니다.</span><span class="en">Designed to stay calm for people with autism or speech difficulties: nothing flashes, there are no scores or penalties, and data stays on the device. Uzbek and Russian voice. Works offline once installed.</span></p>
+      <dl class="spec">
+        <div><dt><span class="ko">스택</span><span class="en">Stack</span></dt><dd>React 19 · TypeScript · Vite · Dexie · PWA · Playwright</dd></div>
+      </dl>
+      <div class="links"><a href="https://shakhzodmir.github.io/g/" target="_blank" rel="noopener"><span class="ko">앱 열기 ↗</span><span class="en">Open the app ↗</span></a></div>
+    </div>
+    <div class="vis">
+      <div class="phone"><img src="img/gapimiz-home.webp" width="390" height="844" alt="Gapimiz 홈: 말하기, 나의 하루, 놀이, 준비 운동 메뉴" data-en="Gapimiz home: talk, my day, games and warm-up" loading="lazy"></div>
+      <div class="phone"><img src="img/gapimiz-board.webp" width="390" height="844" alt="Gapimiz 말하기 화면: 자주 쓰는 단어 그림 카드판" data-en="Gapimiz talk screen: board of picture cards with core words" loading="lazy"></div>
+      <div class="phone"><img src="img/gapimiz-day.webp" width="390" height="844" alt="Gapimiz 나의 하루: 그림으로 보는 일과" data-en="Gapimiz my day: a schedule in pictures" loading="lazy"></div>
+    </div>
+  </article>
 
   <div class="head">
     <h2><span class="ko">브랜딩</span><span class="en">Branding</span></h2>
     <p><span class="ko">로고에서 패키지, 간판, 공간까지 이어지는 작업입니다. KEYLIN과 Raya Style Beauty는 실제 매장이며, 쇼핑백과 사각 간판 이미지는 목업입니다.</span><span class="en">From logo to packaging, signage and interior. KEYLIN and Raya Style Beauty are real shops; the shopping bags and the square sign are mock-ups.</span></p>
   </div>
-  <article class="case key">
+  <article class="case key" id="keylin">
     <div class="txt">
       <p class="tag mono"><span class="ko">화장품 브랜드 아이덴티티</span><span class="en">Cosmetics brand identity</span></p>
       <h3>KEYLIN Cosmetics</h3>
@@ -602,7 +646,7 @@ main:focus { outline: 0; }
       <div class="shot"><img src="img/keylin-campaign.webp" width="800" height="1000" alt="작약과 스킨케어 제품이 있는 KEYLIN 캠페인 비주얼" data-en="KEYLIN campaign visual with peonies and skincare bottles" loading="lazy"></div>
     </div>
   </article>
-  <article class="case raya">
+  <article class="case raya" id="raya">
     <div class="wide"><img src="img/raya-logo.webp" width="1100" height="559" alt="Raya Style Beauty 금색 로고" data-en="Raya Style Beauty gold logo" loading="lazy"></div>
     <div class="txt">
       <p class="tag mono"><span class="ko">뷰티 살롱 브랜딩 · 우즈베키스탄</span><span class="en">Beauty salon branding · Uzbekistan</span></p>
@@ -796,6 +840,25 @@ main:focus { outline: 0; }
   var q = /[?&]lang=(ko|en)\b/.exec(location.search), s = null;
   try { s = localStorage.getItem('shakh-lang'); } catch (e) {}
   if (q) set(q[1], true); else set(s === 'en' ? 'en' : 'ko', false);
+
+  // Movement: stickers follow the pointer a little, big numbers count up once. Skipped with reduced motion.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var hero = document.getElementById('top'), pose = hero.querySelector('.pose');
+    if (matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', function (e) {
+      var b = hero.getBoundingClientRect();
+      pose.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3));
+      pose.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
+    });
+    [].forEach.call(document.querySelectorAll('.facts [data-n]'), function (el) {
+      var end = +el.getAttribute('data-n'), t0 = 0, last = el.textContent;
+      requestAnimationFrame(function step(now) {
+        t0 = t0 || now;
+        var k = Math.min(1, (now - t0) / 1500), v = Math.round(end * (1 - Math.pow(1 - k, 4)));
+        el.textContent = k < 1 ? v.toLocaleString('en-US') : last;
+        if (k < 1) requestAnimationFrame(step);
+      });
+    });
+  }
 
   var copy = document.getElementById('copy'), mail = document.getElementById('mail');
   copy.addEventListener('click', function () {

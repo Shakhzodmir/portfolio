@@ -53,7 +53,7 @@ try {
     const missing = await run(`(async () => { document.body.offsetHeight; await document.fonts.ready;
       await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
       const loaded = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, ''));
-      return ['Bricolage Grotesque', 'IBM Plex Sans KR', 'IBM Plex Mono'].filter(f => !loaded.includes(f)); })()`);
+      return ['Bricolage Grotesque', 'Pretendard Variable', ...(document.documentElement.lang === 'ko' ? ['Paperlogy'] : [])].filter(f => !loaded.includes(f)); })()`);
     if (missing.length) throw new Error('Web fonts did not load: ' + missing.join(', ') + '. Check the internet connection.');
     // A sheet that is too tall would print over the next page.
     const over = await run(`[...document.querySelectorAll('main.${lang} .sheet')].map(e => Math.round(e.scrollHeight - e.clientHeight)).filter(d => d > 1)`);
